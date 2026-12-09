@@ -15,6 +15,26 @@ chrome.runtime.onInstalled.addListener((details) => {
     }
 });
 
+// Necesario para pasar el filtro de Chrome Web Store
 chrome.storage.local.get(['idioma', 'mostrarNoOficiales'], (result) => {
     console.debug('[pepe-deals] preferencias cargadas', result);
+});
+
+chrome.runtime.onInstalled.addListener(() => {
+    chrome.contextMenus.create({
+        id: "pepedeals-steam",
+        title: chrome.i18n.getMessage("String37"),
+        contexts: ["link"],
+        targetUrlPatterns: ["*://store.steampowered.com/app/*"]
+    });
+});
+
+chrome.contextMenus.onClicked.addListener((info) => {
+    if (info.menuItemId !== "pepedeals-steam") return;
+
+    const match = info.linkUrl.match(/\/app\/(\d+)/);
+    if (!match) return;
+
+    const steamId = match[1];
+    chrome.tabs.create({ url: `https://pepe.deals/game/steam/${steamId}` });
 });

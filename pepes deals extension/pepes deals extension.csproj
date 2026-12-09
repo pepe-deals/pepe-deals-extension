@@ -12,14 +12,15 @@
     <Content Remove="wwwroot\imagenes\iconos\epic.webp" />
     <Content Remove="wwwroot\imagenes\iconos\gog.webp" />
     <Content Remove="wwwroot\imagenes\iconos\steam.webp" />
+    <Content Remove="wwwroot\manifest.json" />
     <Content Remove="wwwroot\options.html" />
     <Content Remove="wwwroot\welcome.html" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Blazor.BrowserExtension" Version="5.0.0" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.14" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.14" PrivateAssets="all" />
+    <PackageReference Include="Blazor.BrowserExtension" Version="5.1.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="11.0.0" PrivateAssets="all" />
   </ItemGroup>
 
 </Project>

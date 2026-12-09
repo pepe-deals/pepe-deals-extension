@@ -33,7 +33,7 @@ namespace pepes_deals_extension
                 {
 					string enlace = mensaje.AdditionalData["enlace"]?.ToString() ?? string.Empty;
 
-                    if (string.IsNullOrEmpty(enlace) == false)
+                    if (string.IsNullOrEmpty(enlace) == false && enlace.StartsWith("https://pepe.deals/extension/") == true)
                     {
 						return await Herramientas.Decompiladores.Estandar(enlace);
 					}
