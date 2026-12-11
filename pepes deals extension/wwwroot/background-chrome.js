@@ -1,4 +1,7 @@
-﻿chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+﻿import "./content/BackgroundWorker.js";
+import "./sync-epic.js";
+
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
     if (msg.action === "ObtenerHtml") {
         fetch(msg.enlace, { cache: "no-store" })

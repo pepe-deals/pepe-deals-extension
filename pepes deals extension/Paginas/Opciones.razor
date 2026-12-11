@@ -2,11 +2,9 @@
 @inherits BasePage
 
 @using Herramientas
-@using Microsoft.AspNetCore.Components.WebAssembly.Http
 @using System.Net.Http.Headers
 @using System.Net.Http.Json
 @using System.Text.Json
-@using System.Text.Json.Serialization
 @using WebExtensions.Net
 
 @inject IWebExtensionsApi Extensiones
@@ -37,14 +35,11 @@
     .pepeizq-opciones-contenedor {
         max-width: 500px;
         margin: 40px auto;
-        padding: 25px 30px;
         background: color-mix(in srgb, var(--fondoSubsubcabecera) 65%, var(--fondoBotonPequeño));
         box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.28), 0px 0px 2px 0px rgba(0, 0, 0, 0.24);
         border-radius: 8px;
-        display: flex;
-        flex-direction: column;
-        gap: 25px;
         border: 1px solid rgba(255,255,255,.1);
+        overflow: hidden;
     }
 
     .pepeizq-opciones-titulo {
@@ -142,90 +137,160 @@
         .pepeizq-input:focus {
             border-color: var(--colorEnlaceHover);
         }
+
+    .pepeizq-cargando {
+        width: 20px;
+        height: 20px;
+        border: 2px solid var(--colorTexto);
+        border-bottom-color: transparent;
+        border-radius: 50%;
+        display: inline-block;
+        box-sizing: border-box;
+        animation: rotacion 1s linear infinite;
+    }
+
+    @@keyframes rotacion {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    .pepeizq-boton-icono {
+        padding: 5px;
+        background-color: rgba(255,255,255,0.1);
+        border: 1px solid rgba(255,255,255,.2);
+        border-radius: 3px;
+        cursor: pointer;
+        transition: background-color .2s, border-color .2s;
+    }
+
+        .pepeizq-boton-icono:hover:not(:disabled) {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .pepeizq-boton-icono:disabled {
+            background-color: transparent;
+            border-color: transparent;
+            cursor: default;
+        }
+
+        .pepeizq-boton-icono svg {
+            transition: transform .2s;
+        }
+
+        .pepeizq-boton-icono.girar:hover:not(:disabled) svg {
+            transform: rotate(180deg);
+        }
 </style>
 
 <div class="pepeizq-opciones-contenedor">
-    <div style="display: flex; align-items: center; gap: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.15); padding-bottom: 12px;">
+    <div style="display: flex; align-items: center; gap: 20px; padding: 20px 30px; background-color: rgba(0,0,0,.2);">
         <img src="@(urlBase)/favicon.png" style="max-width: 40px; max-height: 40px; display: flex;" />
 
         <div class="pepeizq-opciones-titulo">@WebExtensions.I18n.GetMessage("String20")</div>
     </div>
 
-    @if (string.IsNullOrEmpty(opciones.Id) == false)
-    {
-        <div class="pepeizq-opciones-seccion">
-            <div class="pepeizq-opciones-etiqueta">Cuenta</div>
+    <div style="padding: 25px 30px; display: flex; flex-direction: column; gap: 25px;">
+        @if (string.IsNullOrEmpty(opciones.Id) == false)
+        {
+            <div class="pepeizq-opciones-seccion">
+                <div class="pepeizq-opciones-etiqueta">@WebExtensions.I18n.GetMessage("String38")</div>
 
-            <div style="display: flex; align-items: center; gap: 15px; background: var(--fondoBotonPequeño); padding: 10px 15px; border-radius: 5px;">
-                <img src="@opciones.Avatar" style="width: 30px; height: 30px;" />
-                <span>@opciones.Correo</span>
+                <div style="display: flex; align-items: center; gap: 15px; background: var(--fondoBotonPequeño); padding: 10px 15px; border-radius: 5px;">
+                    <img src="@opciones.Avatar" style="width: 30px; height: 30px;" />
+                    <span>@opciones.Correo</span>
 
-                <button @onclick="EliminarCuenta" @onmouseenter="_ => usuarioEncimaEliminar = true" @onmouseleave="_ => usuarioEncimaEliminar = false" style="@(usuarioEncimaEliminar == true ? "background-color: rgba(255,255,255,0.2);" : "background-color: rgba(255,255,255,0.1);") padding: 5px; margin-left: auto; border: 1px solid rgba(255,255,255,.2); border-radius: 3px; cursor: pointer;">
-                    <div style="width: 22px; height: 22px;">
-                        <svg class="svg-icono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" style="fill: var(--colorTexto); transform: rotate(@(usuarioEncimaEliminar == true ? "180deg" : "0deg")); transition: transform 0.2s;">
-                            <path d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z" />
-                        </svg>
+                    <button @onclick="EliminarCuenta" disabled="@sincronizacionOcupado" class="pepeizq-boton-icono girar" style="margin-left: auto;">
+                        <div style="width: 22px; height: 22px;">
+                            <svg class="svg-icono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" style="fill: var(--colorTexto);">
+                                <path d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z" />
+                            </svg>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pepeizq-opciones-seccion">
+                <div class="pepeizq-opciones-etiqueta">@WebExtensions.I18n.GetMessage("String39")</div>
+
+                <div style="display: flex; align-items: center; gap: 15px; background: var(--fondoBotonPequeño); padding: 10px 15px; border-radius: 5px;">
+                    <button @onclick="AbrirEpic" disabled="@sincronizacionOcupado" class="pepeizq-boton-icono">
+                        <img src="@(urlBase)/imagenes/iconos/epic.webp" style="max-width: 22px; max-height: 22px; display: flex;" />
+                    </button>
+                </div>
+
+                @if (sincronizacionOcupado == true || string.IsNullOrEmpty(sincronizacionMensaje) == false)
+                {
+                    <div style="display: flex; align-items: center; gap: 15px; padding: 10px 15px;">
+                        @if (sincronizacionOcupado == true)
+                        {
+                            <div class="pepeizq-cargando" />
+                        }
+
+                        @if (string.IsNullOrEmpty(sincronizacionMensaje) == false)
+                        {
+                            <div style="font-size: 14px;">
+                                @sincronizacionMensaje
+                            </div>
+                        }
                     </div>
-                </button>
-            </div>
-        </div>
-
-        <div class="pepeizq-opciones-seccion">
-            <div class="pepeizq-opciones-etiqueta">Sincronizar Juegos</div>
-
-            <div style="display: flex; align-items: center; gap: 15px; background: var(--fondoBotonPequeño); padding: 10px 15px; border-radius: 5px;">
-                <button @onclick="AbrirEpic" @onmouseenter="_ => usuarioEncimaEpic = true" @onmouseleave="_ => usuarioEncimaEpic = false" style="@(usuarioEncimaEpic == true ? "background-color: rgba(255,255,255,0.2);" : "background-color: rgba(255,255,255,0.1);") padding: 5px; border: 1px solid rgba(255,255,255,.2); border-radius: 3px; cursor: pointer;">
-                    <img src="@(urlBase)/imagenes/iconos/epic.webp" style="max-width: 22px; max-height: 22px; display: flex;" />
-                </button>
+                }
             </div>
 
-            @test
-        </div>
-    }
-    else
-    {
-        <div class="pepeizq-opciones-seccion">
-            <div class="pepeizq-opciones-etiqueta">Token</div>
+            <label class="pepeizq-checkbox-fila">
+                <input type="checkbox" checked="@opciones.SincronizarEpicAuto" @onchange="CambiarAutoEpic" />
+                <span>@WebExtensions.I18n.GetMessage("String44")</span>
+            </label>
+        }
+        else
+        {
+            <div class="pepeizq-opciones-seccion">
+                <div class="pepeizq-opciones-etiqueta">Token</div>
 
-            <input type="password" class="pepeizq-input" value="@opciones.TokenUsuarioId" placeholder="Token" autocomplete="off" spellcheck="false" @onchange="e => CambiarToken(e.Value?.ToString()?.Trim() ?? string.Empty)" />
+                <input type="password" class="pepeizq-input" value="@opciones.TokenUsuarioId" placeholder="Token" autocomplete="off" spellcheck="false" @onchange="e => CambiarToken(e.Value?.ToString()?.Trim() ?? string.Empty)" />
     
-            @if (tokenNoValido == true)
-            {
-                <div class="pepeizq-opciones-etiqueta">Invalid token or connection error</div>
-            }
-        </div>
-    }
-
-    <div class="pepeizq-opciones-seccion">
-        <div class="pepeizq-opciones-etiqueta">@WebExtensions.I18n.GetMessage("String21")</div>
-        <div class="pepeizq-divisa-grupo">
-            <div class="pepeizq-divisa-boton @(opciones.Divisa == "eu" ? "activo" : "")" @onclick='() => CambiarDivisa("eu")'>
-                € @WebExtensions.I18n.GetMessage("String22")
+                @if (tokenNoValido == true)
+                {
+                    <div class="pepeizq-opciones-etiqueta">Invalid token or connection error</div>
+                }
             </div>
-            <div class="pepeizq-divisa-boton @(opciones.Divisa == "us" ? "activo" : "")" @onclick='() => CambiarDivisa("us")'>
-                $ @WebExtensions.I18n.GetMessage("String23")
+        }
+
+        <div class="pepeizq-opciones-seccion">
+            <div class="pepeizq-opciones-etiqueta">@WebExtensions.I18n.GetMessage("String21")</div>
+            <div class="pepeizq-divisa-grupo">
+                <div class="pepeizq-divisa-boton @(opciones.Divisa == "eu" ? "activo" : "")" @onclick='() => CambiarDivisa("eu")'>
+                    € @WebExtensions.I18n.GetMessage("String22")
+                </div>
+                <div class="pepeizq-divisa-boton @(opciones.Divisa == "us" ? "activo" : "")" @onclick='() => CambiarDivisa("us")'>
+                    $ @WebExtensions.I18n.GetMessage("String23")
+                </div>
             </div>
         </div>
+
+        <div class="pepeizq-opciones-seccion">
+            <div class="pepeizq-opciones-etiqueta">@WebExtensions.I18n.GetMessage("String24")</div>
+
+            <label class="pepeizq-checkbox-fila">
+                <input type="checkbox" checked="@opciones.MostrarTiendasNoOficiales" @onchange="e => CambiarBooleano(e, v => opciones.MostrarTiendasNoOficiales = v)" />
+                <span>@WebExtensions.I18n.GetMessage("String25")</span>
+            </label>
+
+            <label class="pepeizq-checkbox-fila">
+                <input type="checkbox" checked="@opciones.MostrarTiendasMarketplaces" @onchange="e => CambiarBooleano(e, v => opciones.MostrarTiendasMarketplaces = v)" />
+                <span>@WebExtensions.I18n.GetMessage("String26")</span>
+            </label>
+        </div>
+
+        @if (string.IsNullOrEmpty(mensajeGuardado) == false)
+        {
+            <div class="pepeizq-guardado">@mensajeGuardado</div>
+        }
     </div>
-
-    <div class="pepeizq-opciones-seccion">
-        <div class="pepeizq-opciones-etiqueta">@WebExtensions.I18n.GetMessage("String24")</div>
-
-        <label class="pepeizq-checkbox-fila">
-            <input type="checkbox" checked="@opciones.MostrarTiendasNoOficiales" @onchange="e => CambiarBooleano(e, v => opciones.MostrarTiendasNoOficiales = v)" />
-            <span>@WebExtensions.I18n.GetMessage("String25")</span>
-        </label>
-
-        <label class="pepeizq-checkbox-fila">
-            <input type="checkbox" checked="@opciones.MostrarTiendasMarketplaces" @onchange="e => CambiarBooleano(e, v => opciones.MostrarTiendasMarketplaces = v)" />
-            <span>@WebExtensions.I18n.GetMessage("String26")</span>
-        </label>
-    </div>
-
-    @if (string.IsNullOrEmpty(mensajeGuardado) == false)
-    {
-        <div class="pepeizq-guardado">@mensajeGuardado</div>
-    }
 </div>
 
 @code {
@@ -333,8 +398,6 @@
         }
     }
 
-    private bool usuarioEncimaEliminar = false;
-
     private async Task EliminarCuenta()
     {
         opciones.Id = null;
@@ -345,58 +408,44 @@
         await Guardar();
     }
 
+    public bool sincronizacionOcupado = false;
+    public string sincronizacionMensaje = string.Empty;
+
     #region Epic Games
-
-    public string test = string.Empty;
-
-    private const string urlCodigo = "https://www.epicgames.com/id/api/redirect?clientId=34a02cf8f4414e29b15921876da36f9a&responseType=code";
-    private string urlLogin = "https://www.epicgames.com/id/login?redirectUrl=" + Uri.EscapeDataString(urlCodigo);
-
-    private async Task<string> SacarCodigo()
-    {
-        HttpRequestMessage peticion = new HttpRequestMessage(HttpMethod.Get, urlCodigo);
-        peticion.SetBrowserRequestCredentials(BrowserRequestCredentials.Include); 
-
-        HttpResponseMessage respuesta = await new HttpClient().SendAsync(peticion);
-        EpicCodigoRespuesta json = await respuesta.Content.ReadFromJsonAsync<EpicCodigoRespuesta>();
-
-        return json?.AuthorizationCode; 
-    }
-
-    public class EpicCodigoRespuesta
-    {
-        [JsonPropertyName("authorizationCode")]
-        public string AuthorizationCode { get; set; }
-    }
-
-    private bool usuarioEncimaEpic = false;
 
     private async Task AbrirEpic()
     {
-        string codigo = await SacarCodigo();
+        sincronizacionOcupado = true;
+        sincronizacionMensaje = WebExtensions.I18n.GetMessage("String40");
+
+        string codigo = await Herramientas.Sincronizar.EpicGames.SacarCodigo();
 
         if (string.IsNullOrEmpty(codigo) == true)
         {
-            var pestaña = await Extensiones.Tabs.Create(new() { Url = urlLogin });
+            var pestaña = await Extensiones.Tabs.Create(new() { Url = Herramientas.Sincronizar.EpicGames.urlLogin });
 
             for (int i = 0; i < 40 && string.IsNullOrEmpty(codigo) == true; i++)
             {
                 await Task.Delay(3000);
-                codigo = await SacarCodigo();
+                codigo = await Herramientas.Sincronizar.EpicGames.SacarCodigo();
             }
 
             if (string.IsNullOrEmpty(codigo) == true)
             {
+                sincronizacionOcupado = false;
+                sincronizacionMensaje = WebExtensions.I18n.GetMessage("String41");
                 return;
             }
 
             await Extensiones.Tabs.Remove(pestaña.Id.Value);
         }
 
-        string tokenEpic = await CanjearCodigo(codigo);
+        string tokenEpic = await Herramientas.Sincronizar.EpicGames.CanjearCodigo(codigo);
 
         if (string.IsNullOrEmpty(tokenEpic) == true)
         {
+            sincronizacionOcupado = false;
+            sincronizacionMensaje = WebExtensions.I18n.GetMessage("String41");
             StateHasChanged();
             return;
         }
@@ -404,19 +453,22 @@
         HttpClient clienteJuegos = new HttpClient();
         clienteJuegos.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", tokenEpic);
 
-        List<EpicLibreriaJuego> registros = new List<EpicLibreriaJuego>();
+        List<Herramientas.Sincronizar.EpicGames.EpicLibreriaJuego> registros = new List<Herramientas.Sincronizar.EpicGames.EpicLibreriaJuego>();
         string cursor = null;
         string textoIds = string.Empty;
 
         do
         {
-            var url = "https://library-service.live.use1a.on.epicgames.com/library/api/public/items?includeMetadata=true";
+            sincronizacionMensaje = WebExtensions.I18n.GetMessage("String42");
+            StateHasChanged();
+
+            var url = Herramientas.Sincronizar.EpicGames.urlLibreria;
             if (cursor != null)
             {
                 url += $"&cursor={cursor}";
             }
 
-            var respuestaJuegos = await clienteJuegos.GetFromJsonAsync<EpicLibreriaRespuesta>(url);
+            var respuestaJuegos = await clienteJuegos.GetFromJsonAsync<Herramientas.Sincronizar.EpicGames.EpicLibreriaRespuesta>(url);
             registros.AddRange(respuestaJuegos.Records);
             cursor = respuestaJuegos.ResponseMetadata?.NextCursor;
 
@@ -440,68 +492,34 @@
         if (registros?.Count > 0)
         {
             HttpClient clienteWeb = new HttpClient();
-            await clienteWeb.PostAsJsonAsync("https://pepe.deals/api/epic/importar",
+            var envio = await clienteWeb.PostAsJsonAsync("https://pepe.deals/api/epic/importar",
                 new { Token = opciones.TokenUsuarioId, Juegos = registros });
+
+            if (envio.IsSuccessStatusCode == false)
+            {
+                sincronizacionOcupado = false;
+                sincronizacionMensaje = WebExtensions.I18n.GetMessage("String41");
+                return;
+            }
+
+            await Extensiones.Storage.Local.Set(new { epicUltimaSync = DateTimeOffset.UtcNow });
+
+            sincronizacionMensaje = string.Format(WebExtensions.I18n.GetMessage("String43"), registros.Count);
         }
+
+        sincronizacionOcupado = false;
     }
 
-    private async Task<string> CanjearCodigo(string codigo)
+    private async Task CambiarAutoEpic(ChangeEventArgs e)
     {
-        using HttpRequestMessage peticion = new HttpRequestMessage(HttpMethod.Post, "https://account-public-service-prod.ol.epicgames.com/account/api/oauth/token");
+        opciones.SincronizarEpicAuto = (bool)(e.Value ?? false);
 
-        // Credenciales públicas del launcher de Epic
-        string basic = Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes("34a02cf8f4414e29b15921876da36f9a:daafbccc737745039dffe53d94fc76cf"));
-        peticion.Headers.Authorization = new AuthenticationHeaderValue("Basic", basic);
-
-        peticion.Content = new FormUrlEncodedContent(new Dictionary<string, string>
-    {
-        { "grant_type", "authorization_code" },
-        { "code", codigo },
-        { "token_type", "eg1" }
-    });
-
-        using HttpClient cliente = new HttpClient();
-        using HttpResponseMessage respuesta = await cliente.SendAsync(peticion);
-
-        if (respuesta.IsSuccessStatusCode == false)
+        if (opciones.SincronizarEpicAuto == true)
         {
-            test = await respuesta.Content.ReadAsStringAsync();
-            return null;
+            await Extensiones.Alarms.Create("epic", new() { DelayInMinutes = 1, PeriodInMinutes = 360 });
         }
 
-        JsonElement json = await respuesta.Content.ReadFromJsonAsync<JsonElement>();
-
-        return json.GetProperty("access_token").GetString();
-    }
-
-    public class EpicLibreriaRespuesta
-    {
-        [JsonPropertyName("responseMetadata")]
-        public EpicResponseMetadata ResponseMetadata { get; set; }
-
-        [JsonPropertyName("records")]
-        public List<EpicLibreriaJuego> Records { get; set; }
-    }
-
-    public class EpicResponseMetadata
-    {
-        [JsonPropertyName("nextCursor")]
-        public string NextCursor { get; set; }
-
-        [JsonPropertyName("stateToken")]
-        public string StateToken { get; set; }
-    }
-
-    public class EpicLibreriaJuego
-    {
-        [JsonPropertyName("appName")]
-        public string AppName { get; set; }
-
-        [JsonPropertyName("namespace")]
-        public string Namespace { get; set; }
-
-        [JsonPropertyName("catalogItemId")]
-        public string CatalogItemId { get; set; }
+        await Guardar();
     }
 
     #endregion

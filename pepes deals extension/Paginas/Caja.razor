@@ -266,10 +266,10 @@
                 cajasContador += 1;
             }
 
-            <div class="pepedeals-cajas-precios pepedeals-cajas-@cajasContador" style="@(idDRM == 6 || idDRM == 8 ? "flex-direction: column;" : "")">
+            <div class="pepedeals-cajas-precios pepedeals-cajas-@cajasContador" style="@(idDRM == 6 || idDRM == 8 ? "display: flex; flex-direction: column;" : "")">
                 @if (datos?.HistoricosOficiales?.Count > 0)
                 {
-                    <div class="pepeizq-caja-info">
+                    <div class="pepeizq-caja-info" style="@(idDRM == 6 || idDRM == 8 ? "width: 100%;" : "")">
                         <div style="background-color: rgba(0,0,0,.5); padding: 10px 15px; border-top-left-radius: inherit; border-top-right-radius: inherit; @(cajasContador > 1 ? "text-align: center" : "");">
                             @WebExtensions.I18n.GetMessage("String28")
                         </div>
@@ -300,7 +300,7 @@
                                         </div>
 
                                         <div style="background: rgba(0,0,0,.7); padding: 5px 10px">
-                                            @if (prefs.Divisa == "eu")
+                                            @if (opciones.Divisa == "eu")
                                             {
                                                 if (minimoHistoricoOficial.Datos.PrecioCambiado > 0)
                                                 {
@@ -311,7 +311,7 @@
                                                     @Herramientas.Precios.Euro(minimoHistoricoOficial.Datos.Precio)
                                                 }
                                             }
-                                            else if (prefs.Divisa == "us")
+                                            else if (opciones.Divisa == "us")
                                             {
                                                 if (minimoHistoricoOficial.Datos.PrecioCambiado > 0)
                                                 {
@@ -336,7 +336,7 @@
 
                             @if (mejorActualOficial == null)
                             {
-                                <div>
+                                <div style="text-align: center;">
                                     @WebExtensions.I18n.GetMessage("String2")
                                 </div>
                             }
@@ -367,8 +367,8 @@
                                         </div>
 
                                         <button class="pepedeals-enlace" @onclick="(e => AbrirEnlace(e, mejorActualOficial.Datos.Enlace, mejorActualOficial.Datos.CodigoTexto))">
-                                            <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap; justify-content: @(cajasContador > 1 ? "center":"space-between");">
-                                                <div style="display: flex; align-items: center; gap: 15px; @(cajasContador > 1 ? "width: 100%; justify-content: center;" : "")">
+                                            <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap; justify-content: @(cajasContador > 1 ? "center": "space-between");">
+                                                <div style="display: flex; align-items: center; gap: 15px;">
                                                     <img src="https://pepe.deals/@mejorActualOficial.TiendaIcono" style="max-width: 20px; max-height: 20px;" />
 
                                                     @if (idDRM == 0)
@@ -381,13 +381,13 @@
 
                                                 @if (mejorActualOficial.Datos.Descuento > 0)
                                                 {
-                                                    <div style="padding: 10px 15px; background-color: var(--descuento); @(cajasContador == 1 ? "margin-left: auto" : "");">
+                                                    <div style="padding: 10px 15px; background-color: var(--descuento); margin-left: auto;">
                                                         @mejorActualOficial.Datos.Descuento%
                                                     </div>
                                                 }
 
                                                 <div style="padding: 10px 15px;">
-                                                    @if (prefs.Divisa == "eu")
+                                                    @if (opciones.Divisa == "eu")
                                                     {
                                                         if (mejorActualOficial.Datos.PrecioCambiado > 0)
                                                         {
@@ -398,7 +398,7 @@
                                                             @Herramientas.Precios.Euro(mejorActualOficial.Datos.Precio)
                                                         }
                                                     }
-                                                    else if (prefs.Divisa == "us")
+                                                    else if (opciones.Divisa == "us")
                                                     {
                                                         if (mejorActualOficial.Datos.PrecioCambiado > 0)
                                                         {
@@ -421,7 +421,7 @@
 
                 @if (datos?.HistoricosNoOficiales?.Count > 0)
                 {
-                    <div class="pepeizq-caja-info">
+                    <div class="pepeizq-caja-info" style="@(idDRM == 6 || idDRM == 8 ? "width: 100%;" : "")">
                         <div style="background-color: rgba(0,0,0,.5); padding: 10px 15px; border-top-left-radius: inherit; border-top-right-radius: inherit; @(cajasContador > 1 ? "text-align: center" : "");">
                             @WebExtensions.I18n.GetMessage("String29")
                         </div>
@@ -452,7 +452,7 @@
                                         </div>
 
                                         <div style="background: rgba(0,0,0,.7); padding: 5px 10px">
-                                            @if (prefs.Divisa == "eu")
+                                            @if (opciones.Divisa == "eu")
                                             {
                                                 if (minimoHistoricoNoOficial.Datos.PrecioCambiado > 0)
                                                 {
@@ -463,7 +463,7 @@
                                                     @Herramientas.Precios.Euro(minimoHistoricoNoOficial.Datos.Precio)
                                                 }
                                             }
-                                            else if (prefs.Divisa == "us")
+                                            else if (opciones.Divisa == "us")
                                             {
                                                 if (minimoHistoricoNoOficial.Datos.PrecioCambiado > 0)
                                                 {
@@ -488,7 +488,7 @@
 
                             @if (mejorActualNoOficial == null)
                             {
-                                <div>
+                                <div style="text-align: center;">
                                     @WebExtensions.I18n.GetMessage("String2")
                                 </div>
                             }
@@ -539,7 +539,7 @@
                                                 }
 
                                                 <div style="padding: 10px 15px;">
-                                                    @if (prefs.Divisa == "eu")
+                                                    @if (opciones.Divisa == "eu")
                                                     {
                                                         if (mejorActualNoOficial.Datos.PrecioCambiado > 0)
                                                         {
@@ -550,7 +550,7 @@
                                                             @Herramientas.Precios.Euro(mejorActualNoOficial.Datos.Precio)
                                                         }
                                                     }
-                                                    else if (prefs.Divisa == "us")
+                                                    else if (opciones.Divisa == "us")
                                                     {
                                                         if (mejorActualNoOficial.Datos.PrecioCambiado > 0)
                                                         {
@@ -573,7 +573,7 @@
 
                 @if (datos?.HistoricosMarketplaces?.Count > 0)
                 {
-                    <div class="pepeizq-caja-info">
+                    <div class="pepeizq-caja-info" style="@(idDRM == 6 || idDRM == 8 ? "width: 100%;" : "")">
                         <div style="background-color: rgba(0,0,0,.5); padding: 10px 15px; border-top-left-radius: inherit; border-top-right-radius: inherit; @(cajasContador > 1 ? "text-align: center" : "");">
                             @WebExtensions.I18n.GetMessage("String30")
                         </div>
@@ -604,7 +604,7 @@
                                         </div>
 
                                         <div style="background: rgba(0,0,0,.7); padding: 5px 10px">
-                                            @if (prefs.Divisa == "eu")
+                                            @if (opciones.Divisa == "eu")
                                             {
                                                 if (minimoHistoricoMarketplace.Datos.PrecioCambiado > 0)
                                                 {
@@ -615,7 +615,7 @@
                                                     @Herramientas.Precios.Euro(minimoHistoricoMarketplace.Datos.Precio)
                                                 }
                                             }
-                                            else if (prefs.Divisa == "us")
+                                            else if (opciones.Divisa == "us")
                                             {
                                                 if (minimoHistoricoMarketplace.Datos.PrecioCambiado > 0)
                                                 {
@@ -640,7 +640,7 @@
 
                             @if (mejorActualMarketplace == null)
                             {
-                                <div>
+                                <div style="text-align: center;">
                                     @WebExtensions.I18n.GetMessage("String2")
                                 </div>
                             }
@@ -691,7 +691,7 @@
                                                 }
 
                                                 <div style="padding: 10px 15px;">
-                                                    @if (prefs.Divisa == "eu")
+                                                    @if (opciones.Divisa == "eu")
                                                     {
                                                         if (mejorActualMarketplace.Datos.PrecioCambiado > 0)
                                                         {
@@ -702,7 +702,7 @@
                                                             @Herramientas.Precios.Euro(mejorActualMarketplace.Datos.Precio)
                                                         }
                                                     }
-                                                    else if (prefs.Divisa == "us")
+                                                    else if (opciones.Divisa == "us")
                                                     {
                                                         if (mejorActualMarketplace.Datos.PrecioCambiado > 0)
                                                         {
@@ -747,7 +747,7 @@
 
     #nullable disable
 
-    private OpcionesUsuario prefs;
+    private OpcionesUsuario opciones;
 
     private string urlBase = string.Empty;
     private string idExtension = string.Empty;
@@ -796,18 +796,18 @@
 
         if (resultado.TryGetProperty("preferenciasUsuario", out JsonElement valor))
         {
-            prefs = valor.Deserialize<OpcionesUsuario>(new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? new OpcionesUsuario();
+            opciones = valor.Deserialize<OpcionesUsuario>(new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? new OpcionesUsuario();
         }
         else
         {
-            prefs = new OpcionesUsuario();
+            opciones = new OpcionesUsuario();
         }
 
-        if (string.IsNullOrEmpty(prefs.Divisa) == true)
+        if (string.IsNullOrEmpty(opciones.Divisa) == true)
         {
             if (idiomaNavegador == "en-US" || idiomaNavegador == "en-CA" || idiomaNavegador == "es-MX")
             {
-                prefs.Divisa = "us";
+                opciones.Divisa = "us";
             }
         }
 
@@ -821,7 +821,7 @@
 
                 if (string.IsNullOrEmpty(idSteam) == false)
                 {
-                    string enlace = "https://pepe.deals/extension/steam4/" + idSteam + "/" + prefs.Divisa + "/" + prefs.MostrarTiendasNoOficiales + "/" + prefs.MostrarTiendasMarketplaces + "/" + DatosPersonales.Clave + "/";
+                    string enlace = "https://pepe.deals/extension/steam4/" + idSteam + "/" + opciones.Divisa + "/" + opciones.MostrarTiendasNoOficiales + "/" + opciones.MostrarTiendasMarketplaces + "/" + DatosPersonales.Clave + "/";
 
                     OyenteMensaje mensaje = new OyenteMensaje()
                     {
@@ -841,7 +841,7 @@
 
                 if (string.IsNullOrEmpty(slugGog) == false)
                 {
-                    string enlace = "https://pepe.deals/extension/gog4/" + slugGog + "/" + prefs.Divisa + "/" + prefs.MostrarTiendasNoOficiales + "/" + prefs.MostrarTiendasMarketplaces + "/" + DatosPersonales.Clave + "/";
+                    string enlace = "https://pepe.deals/extension/gog4/" + slugGog + "/" + opciones.Divisa + "/" + opciones.MostrarTiendasNoOficiales + "/" + opciones.MostrarTiendasMarketplaces + "/" + DatosPersonales.Clave + "/";
 
                     OyenteMensaje mensaje = new OyenteMensaje()
                     {
@@ -861,7 +861,7 @@
 
                 if (string.IsNullOrEmpty(slugEpic) == false)
                 {
-                    string enlace = "https://pepe.deals/extension/epic4/" + slugEpic + "/" + prefs.Divisa + "/" + prefs.MostrarTiendasNoOficiales + "/" + prefs.MostrarTiendasMarketplaces + "/" + DatosPersonales.Clave + "/";
+                    string enlace = "https://pepe.deals/extension/epic4/" + slugEpic + "/" + opciones.Divisa + "/" + opciones.MostrarTiendasNoOficiales + "/" + opciones.MostrarTiendasMarketplaces + "/" + DatosPersonales.Clave + "/";
 
                     OyenteMensaje mensaje = new OyenteMensaje()
                     {

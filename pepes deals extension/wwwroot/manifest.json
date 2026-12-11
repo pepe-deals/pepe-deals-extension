@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_name__",
   "description": "__MSG_description__",
-  "version": "0.19",
+  "version": "0.20",
   "author": "pepeizq",
   "homepage_url": "https://github.com/pepe-deals",
   "icons": {
@@ -17,7 +17,7 @@
   },
   "background": {
     "service_worker": "background-chrome.js",
-    "scripts": [ "background-firefox.js" ],
+    "scripts": [ "background-firefox.js" ], //comentar para edge
     "type": "module"
   },
   "host_permissions": [
@@ -29,7 +29,7 @@
     "https://library-service.live.use1a.on.epicgames.com/*",
     "https://pepe.deals/*"
   ],
-  "permissions": [ "storage", "contextMenus" ],
+  "permissions": [ "storage", "contextMenus", "alarms", "notifications" ],
   "options_ui": {
     "page": "options.html",
     "open_in_tab": true
