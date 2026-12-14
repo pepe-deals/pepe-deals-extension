@@ -2,7 +2,6 @@
 
 using Microsoft.AspNetCore.Components.WebAssembly.Http;
 using System.Net.Http.Headers;
-using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -57,45 +56,6 @@ namespace Herramientas.Sincronizar
 			JsonElement json = await respuesta.Content.ReadFromJsonAsync<JsonElement>();
 
 			return json.GetProperty("access_token").GetString();
-		}
-
-		public static async Task<int> Importar(string codigo, string tokenUsuario)
-		{
-			try
-			{
-				string tokenEpic = await CanjearCodigo(codigo);
-				if (string.IsNullOrEmpty(tokenEpic)) return -1;
-
-				using HttpClient cliente = new HttpClient();
-				cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", tokenEpic);
-
-				List<EpicLibreriaJuego> registros = new();
-				string cursor = null;
-
-				do
-				{
-					string url = cursor == null ? urlLibreria : $"{urlLibreria}&cursor={cursor}";
-					var respuesta = await cliente.GetFromJsonAsync<EpicLibreriaRespuesta>(url);
-					registros.AddRange(respuesta.Records);
-					cursor = respuesta.ResponseMetadata?.NextCursor;
-				}
-				while (string.IsNullOrEmpty(cursor) == false);
-
-				if (registros.Count > 0)
-				{
-					using HttpClient web = new HttpClient();
-					var envio = await web.PostAsJsonAsync("https://pepe.deals/api/epic/importar",
-						new { Token = tokenUsuario, Juegos = registros });
-
-					if (envio.IsSuccessStatusCode == false) return -1;
-				}
-
-				return registros.Count;
-			}
-			catch
-			{
-				return -1;
-			}
 		}
 
 		public class EpicLibreriaRespuesta

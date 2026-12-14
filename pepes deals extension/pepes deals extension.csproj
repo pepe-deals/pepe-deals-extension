@@ -7,7 +7,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Remove="wwwroot\fecha.js" />
+    <Content Remove="wwwroot\imagenes\iconos\amazon.webp" />
+    <Content Remove="wwwroot\imagenes\iconos\ea.webp" />
     <Content Remove="wwwroot\index.html" />
+    <Content Remove="wwwroot\sync-amazon.js" />
+    <Content Remove="wwwroot\sync-ea.js" />
     <Content Remove="wwwroot\sync-epic.js" />
   </ItemGroup>
 

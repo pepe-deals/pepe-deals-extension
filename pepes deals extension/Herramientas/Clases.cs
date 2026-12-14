@@ -10,5 +10,7 @@
 		public string Avatar { get; set; } = string.Empty;
 		public string Correo {  get; set; } = string.Empty;
 		public bool SincronizarEpicAuto { get; set; } = false;
+		public bool SincronizarAmazonAuto { get; set; } = false;
+		public bool SincronizarEAAuto { get; set; } = false;
 	}
 }

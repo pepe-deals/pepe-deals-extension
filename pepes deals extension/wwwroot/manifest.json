@@ -27,6 +27,11 @@
     "https://www.epicgames.com/*",
     "https://account-public-service-prod.ol.epicgames.com/*",
     "https://library-service.live.use1a.on.epicgames.com/*",
+    "https://www.amazon.com/*",
+    "https://api.amazon.com/*",
+    "https://gaming.amazon.com/*",
+    "https://accounts.ea.com/*",
+    "https://service-aggregation-layer.juno.ea.com/*",
     "https://pepe.deals/*"
   ],
   "permissions": [ "storage", "contextMenus", "alarms", "notifications" ],

@@ -1,5 +1,7 @@
 ﻿import "./content/BackgroundWorker.js";
 import "./sync-epic.js";
+import "./sync-amazon.js";
+import "./sync-ea.js";
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 

@@ -72,8 +72,7 @@ async function sincronizarEpic() {
             type: "basic",
             iconUrl: api.runtime.getURL("iconos/icono128.png"),
             title: "pepe.deals",
-            message: "fallo"
-            // message: api.i18n.getMessage("String45")
+            message: api.i18n.getMessage("String46").replace("{0}", "Epic Games")
         });
     }
 }

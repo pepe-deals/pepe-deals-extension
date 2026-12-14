@@ -8,6 +8,7 @@
 @using WebExtensions.Net
 
 @inject IWebExtensionsApi Extensiones
+@inject IJSRuntime JavaScript
 
 <style>
     :root {
@@ -217,34 +218,158 @@
             <div class="pepeizq-opciones-seccion">
                 <div class="pepeizq-opciones-etiqueta">@WebExtensions.I18n.GetMessage("String39")</div>
 
-                <div style="display: flex; align-items: center; gap: 15px; background: var(--fondoBotonPequeño); padding: 10px 15px; border-radius: 5px;">
-                    <button @onclick="AbrirEpic" disabled="@sincronizacionOcupado" class="pepeizq-boton-icono">
-                        <img src="@(urlBase)/imagenes/iconos/epic.webp" style="max-width: 22px; max-height: 22px; display: flex;" />
-                    </button>
-                </div>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <div style="@(mostrarEpic == true ? "border: 1px solid var(--colorEnlaceHover); border-radius: 5px; overflow: hidden;" : "")">
+                        <button class="pepeizq-divisa-boton @(mostrarEpic == true ? "activo" : "")" disabled="@sincronizacionOcupado" @onclick="MostrarEpic" style="width: 100%; @(mostrarEpic == true ? "border: 0; border-radius: 0;" : "")">
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <img src="@(urlBase)/imagenes/iconos/epic.webp" style="width: 30px; height: 30px; display: flex;" />
 
-                @if (sincronizacionOcupado == true || string.IsNullOrEmpty(sincronizacionMensaje) == false)
-                {
-                    <div style="display: flex; align-items: center; gap: 15px; padding: 10px 15px;">
-                        @if (sincronizacionOcupado == true)
+                                <div style="font-size: 16px;">
+                                    Epic Games
+                                </div>
+                            </div>
+                        </button>
+
+                        @if (mostrarEpic == true)
                         {
-                            <div class="pepeizq-cargando" />
+                            <div style="display: flex; flex-direction: column; gap: 10px; padding: 10px; background-color: rgba(255,255,255,.05);">
+                                <button @onclick="EpicSincronizacionManual" disabled="@sincronizacionOcupado" class="pepeizq-divisa-boton" style="text-align: left;">
+                                    <div style="font-size: 16px;">
+                                        @WebExtensions.I18n.GetMessage("String44")
+                                    </div>    
+                                </button>
+
+                                @if (sincronizacionOcupado == true || string.IsNullOrEmpty(sincronizacionMensaje) == false)
+                                {
+                                    <div style="display: flex; align-items: center; gap: 15px; padding: 5px 15px;">
+                                        @if (sincronizacionOcupado == true)
+                                        {
+                                            <div class="pepeizq-cargando" />
+                                        }
+
+                                        @if (string.IsNullOrEmpty(sincronizacionMensaje) == false)
+                                        {
+                                            <div style="font-size: 16px;">
+                                                @sincronizacionMensaje
+                                            </div>
+                                        }
+                                    </div>
+                                }
+
+                                <label class="pepeizq-checkbox-fila">
+                                    <input type="checkbox" checked="@opciones.SincronizarEpicAuto" @onchange="EpicSincronizacionAuto" disabled="@sincronizacionOcupado" />
+                                    <span>@WebExtensions.I18n.GetMessage("String45")</span>
+                                </label>
+
+                                @if (string.IsNullOrEmpty(epicUltimaSincronizacion) == false)
+                                {
+                                    <div style="font-size: 16px; padding: 5px 15px;">🕒 @epicUltimaSincronizacion</div>
+                                }
+                            </div>
                         }
+                    </div>                    
+                
+                    <div style="@(mostrarAmazon == true ? "border: 1px solid var(--colorEnlaceHover); border-radius: 5px; overflow: hidden;" : "")">
+                        <button class="pepeizq-divisa-boton @(mostrarAmazon == true ? "activo" : "")" disabled="@sincronizacionOcupado" @onclick="MostrarAmazon" style="width: 100%; @(mostrarAmazon == true ? "border: 0; border-radius: 0;" : "")">
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <img src="@(urlBase)/imagenes/iconos/amazon.webp" style="width: 30px; height: 30px; display: flex;" />
 
-                        @if (string.IsNullOrEmpty(sincronizacionMensaje) == false)
+                                <div style="font-size: 16px;">
+                                    Amazon
+                                </div>
+                            </div>
+                        </button>
+
+                        @if (mostrarAmazon == true)
                         {
-                            <div style="font-size: 14px;">
-                                @sincronizacionMensaje
+                            <div style="display: flex; flex-direction: column; gap: 10px; padding: 10px; background-color: rgba(255,255,255,.05);">
+                                <button @onclick="AmazonSincronizacionManual" disabled="@sincronizacionOcupado" class="pepeizq-divisa-boton" style="text-align: left;">
+                                    <div style="font-size: 16px;">
+                                        @WebExtensions.I18n.GetMessage("String44")
+                                    </div>
+                                </button>
+
+                                @if (sincronizacionOcupado == true || string.IsNullOrEmpty(sincronizacionMensaje) == false)
+                                {
+                                    <div style="display: flex; align-items: center; gap: 15px; padding: 5px 15px;">
+                                        @if (sincronizacionOcupado == true)
+                                        {
+                                            <div class="pepeizq-cargando" />
+                                        }
+
+                                        @if (string.IsNullOrEmpty(sincronizacionMensaje) == false)
+                                        {
+                                            <div style="font-size: 16px;">
+                                                @sincronizacionMensaje
+                                            </div>
+                                        }
+                                    </div>
+                                }
+
+                                <label class="pepeizq-checkbox-fila">
+                                    <input type="checkbox" checked="@opciones.SincronizarAmazonAuto" @onchange="AmazonSincronizacionAuto" disabled="@sincronizacionOcupado" />
+                                    <span>@WebExtensions.I18n.GetMessage("String45")</span>
+                                </label>
+
+                                @if (string.IsNullOrEmpty(amazonUltimaSincronizacion) == false)
+                                {
+                                    <div style="font-size: 16px; padding: 5px 15px;">🕒 @amazonUltimaSincronizacion</div>
+                                }
                             </div>
                         }
                     </div>
-                }
-            </div>
+                
+                    <div style="@(mostrarEA == true ? "border: 1px solid var(--colorEnlaceHover); border-radius: 5px; overflow: hidden;" : "")">
+                        <button class="pepeizq-divisa-boton @(mostrarEA == true ? "activo" : "")" disabled="@sincronizacionOcupado" @onclick="MostrarEA" style="width: 100%; @(mostrarEA == true ? "border: 0; border-radius: 0;" : "")">
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <img src="@(urlBase)/imagenes/iconos/ea.webp" style="width: 30px; height: 30px; display: flex;" />
 
-            <label class="pepeizq-checkbox-fila">
-                <input type="checkbox" checked="@opciones.SincronizarEpicAuto" @onchange="CambiarAutoEpic" />
-                <span>@WebExtensions.I18n.GetMessage("String44")</span>
-            </label>
+                                <div style="font-size: 16px;">
+                                    EA
+                                </div>
+                            </div>
+                        </button>
+
+                        @if (mostrarEA == true)
+                        {
+                            <div style="display: flex; flex-direction: column; gap: 10px; padding: 10px; background-color: rgba(255,255,255,.05);">
+                                <button @onclick="EASincronizacionManual" disabled="@sincronizacionOcupado" class="pepeizq-divisa-boton" style="text-align: left;">
+                                    <div style="font-size: 16px;">
+                                        @WebExtensions.I18n.GetMessage("String44")
+                                    </div>
+                                </button>
+
+                                @if (sincronizacionOcupado == true || string.IsNullOrEmpty(sincronizacionMensaje) == false)
+                                {
+                                    <div style="display: flex; align-items: center; gap: 15px; padding: 5px 15px;">
+                                        @if (sincronizacionOcupado == true)
+                                        {
+                                            <div class="pepeizq-cargando" />
+                                        }
+
+                                        @if (string.IsNullOrEmpty(sincronizacionMensaje) == false)
+                                        {
+                                            <div style="font-size: 16px;">
+                                                @sincronizacionMensaje
+                                            </div>
+                                        }
+                                    </div>
+                                }
+
+                                <label class="pepeizq-checkbox-fila">
+                                    <input type="checkbox" checked="@opciones.SincronizarEAAuto" @onchange="EASincronizacionAuto" disabled="@sincronizacionOcupado" />
+                                    <span>@WebExtensions.I18n.GetMessage("String45")</span>
+                                </label>
+
+                                @if (string.IsNullOrEmpty(eaUltimaSincronizacion) == false)
+                                {
+                                    <div style="font-size: 16px; padding: 5px 15px;">🕒 @eaUltimaSincronizacion</div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
         }
         else
         {
@@ -255,7 +380,7 @@
     
                 @if (tokenNoValido == true)
                 {
-                    <div class="pepeizq-opciones-etiqueta">Invalid token or connection error</div>
+                    <div class="pepeizq-opciones-etiqueta">@WebExtensions.I18n.GetMessage("String47")</div>
                 }
             </div>
         }
@@ -411,116 +536,341 @@
     public bool sincronizacionOcupado = false;
     public string sincronizacionMensaje = string.Empty;
 
-    #region Epic Games
+    #region Pestañas
 
-    private async Task AbrirEpic()
+    private bool mostrarEpic = false;
+    private string epicUltimaSincronizacion = string.Empty;
+
+    private async Task MostrarEpic()
     {
-        sincronizacionOcupado = true;
-        sincronizacionMensaje = WebExtensions.I18n.GetMessage("String40");
+        mostrarEpic = !mostrarEpic;
 
-        string codigo = await Herramientas.Sincronizar.EpicGames.SacarCodigo();
+        sincronizacionMensaje = null;
+        epicUltimaSincronizacion = null;
 
-        if (string.IsNullOrEmpty(codigo) == true)
+        if (mostrarEpic == true)
         {
-            var pestaña = await Extensiones.Tabs.Create(new() { Url = Herramientas.Sincronizar.EpicGames.urlLogin });
-
-            for (int i = 0; i < 40 && string.IsNullOrEmpty(codigo) == true; i++)
-            {
-                await Task.Delay(3000);
-                codigo = await Herramientas.Sincronizar.EpicGames.SacarCodigo();
-            }
-
-            if (string.IsNullOrEmpty(codigo) == true)
-            {
-                sincronizacionOcupado = false;
-                sincronizacionMensaje = WebExtensions.I18n.GetMessage("String41");
-                return;
-            }
-
-            await Extensiones.Tabs.Remove(pestaña.Id.Value);
+            mostrarAmazon = false;
+            mostrarEA = false;
         }
 
-        string tokenEpic = await Herramientas.Sincronizar.EpicGames.CanjearCodigo(codigo);
-
-        if (string.IsNullOrEmpty(tokenEpic) == true)
+        if (mostrarEpic == true && opciones?.SincronizarEpicAuto == true)
         {
-            sincronizacionOcupado = false;
-            sincronizacionMensaje = WebExtensions.I18n.GetMessage("String41");
-            StateHasChanged();
-            return;
-        }
+            var resultado = await Extensiones.Storage.Local.Get("epicUltimaSync");
 
-        HttpClient clienteJuegos = new HttpClient();
-        clienteJuegos.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", tokenEpic);
-
-        List<Herramientas.Sincronizar.EpicGames.EpicLibreriaJuego> registros = new List<Herramientas.Sincronizar.EpicGames.EpicLibreriaJuego>();
-        string cursor = null;
-        string textoIds = string.Empty;
-
-        do
-        {
-            sincronizacionMensaje = WebExtensions.I18n.GetMessage("String42");
-            StateHasChanged();
-
-            var url = Herramientas.Sincronizar.EpicGames.urlLibreria;
-            if (cursor != null)
+            if (resultado.TryGetProperty("epicUltimaSync", out var valor))
             {
-                url += $"&cursor={cursor}";
-            }
-
-            var respuestaJuegos = await clienteJuegos.GetFromJsonAsync<Herramientas.Sincronizar.EpicGames.EpicLibreriaRespuesta>(url);
-            registros.AddRange(respuestaJuegos.Records);
-            cursor = respuestaJuegos.ResponseMetadata?.NextCursor;
-
-            if (respuestaJuegos.Records?.Count > 0)
-            {
-                foreach (var juego in respuestaJuegos.Records)
+                try
                 {
-                    if (string.IsNullOrEmpty(textoIds) == true)
-                    {
-                        textoIds = juego.Namespace;
-                    }
-                    else
-                    {
-                        textoIds = textoIds + "," + juego.Namespace;
-                    }
+                    await using var modulo = await JavaScript.InvokeAsync<IJSObjectReference>("import", "/fecha.js");
+                    epicUltimaSincronizacion = await modulo.InvokeAsync<string>("haceTiempo", valor.GetString());
                 }
+                catch { }
             }
         }
-        while (string.IsNullOrEmpty(cursor) == false);
-
-        if (registros?.Count > 0)
-        {
-            HttpClient clienteWeb = new HttpClient();
-            var envio = await clienteWeb.PostAsJsonAsync("https://pepe.deals/api/epic/importar",
-                new { Token = opciones.TokenUsuarioId, Juegos = registros });
-
-            if (envio.IsSuccessStatusCode == false)
-            {
-                sincronizacionOcupado = false;
-                sincronizacionMensaje = WebExtensions.I18n.GetMessage("String41");
-                return;
-            }
-
-            await Extensiones.Storage.Local.Set(new { epicUltimaSync = DateTimeOffset.UtcNow });
-
-            sincronizacionMensaje = string.Format(WebExtensions.I18n.GetMessage("String43"), registros.Count);
-        }
-
-        sincronizacionOcupado = false;
     }
 
-    private async Task CambiarAutoEpic(ChangeEventArgs e)
-    {
-        opciones.SincronizarEpicAuto = (bool)(e.Value ?? false);
+    private bool mostrarAmazon = false;
+    private string amazonUltimaSincronizacion = string.Empty;
 
-        if (opciones.SincronizarEpicAuto == true)
+    private async Task MostrarAmazon()
+    {
+        mostrarAmazon = !mostrarAmazon;
+
+        sincronizacionMensaje = null;
+        amazonUltimaSincronizacion = null;
+
+        if (mostrarAmazon == true)
         {
-            await Extensiones.Alarms.Create("epic", new() { DelayInMinutes = 1, PeriodInMinutes = 360 });
+            mostrarEpic = false;
+            mostrarEA = false;
         }
 
-        await Guardar();
+        if (mostrarAmazon == true && opciones?.SincronizarAmazonAuto == true)
+        {
+            var resultado = await Extensiones.Storage.Local.Get("amazonUltimaSync");
+
+            if (resultado.TryGetProperty("amazonUltimaSync", out var valor))
+            {
+                try
+                {
+                    await using var modulo = await JavaScript.InvokeAsync<IJSObjectReference>("import", "/fecha.js");
+                    amazonUltimaSincronizacion = await modulo.InvokeAsync<string>("haceTiempo", valor.GetString());
+                }
+                catch { }
+            }
+        }
+    }
+
+    private bool mostrarEA = false;
+    private string eaUltimaSincronizacion = string.Empty;
+
+    private async Task MostrarEA()
+    {
+        mostrarEA = !mostrarEA;
+
+        sincronizacionMensaje = null;
+        eaUltimaSincronizacion = null;
+
+        if (mostrarEA == true)
+        {
+            mostrarEpic = false;
+            mostrarAmazon = false;
+        }
+
+        if (mostrarEA == true && opciones?.SincronizarEAAuto == true)
+        {
+            var resultado = await Extensiones.Storage.Local.Get("eaUltimaSync");
+
+            if (resultado.TryGetProperty("eaUltimaSync", out var valor))
+            {
+                try
+                {
+                    await using var modulo = await JavaScript.InvokeAsync<IJSObjectReference>("import", "/fecha.js");
+                    eaUltimaSincronizacion = await modulo.InvokeAsync<string>("haceTiempo", valor.GetString());
+                }
+                catch { }
+            }
+        }
     }
 
     #endregion
+
+    #region Epic Games
+
+    private async Task EpicSincronizacionManual()
+    {
+        if (sincronizacionOcupado == false)
+        {
+            sincronizacionOcupado = true;
+            sincronizacionMensaje = WebExtensions.I18n.GetMessage("String40");
+
+            string codigo = await Herramientas.Sincronizar.EpicGames.SacarCodigo();
+
+            if (string.IsNullOrEmpty(codigo) == true)
+            {
+                var pestaña = await Extensiones.Tabs.Create(new() { Url = Herramientas.Sincronizar.EpicGames.urlLogin });
+
+                for (int i = 0; i < 40 && string.IsNullOrEmpty(codigo) == true; i++)
+                {
+                    await Task.Delay(3000);
+                    codigo = await Herramientas.Sincronizar.EpicGames.SacarCodigo();
+                }
+
+                if (string.IsNullOrEmpty(codigo) == true)
+                {
+                    sincronizacionOcupado = false;
+                    sincronizacionMensaje = WebExtensions.I18n.GetMessage("String41");
+                    return;
+                }
+
+                await Extensiones.Tabs.Remove(pestaña.Id.Value);
+            }
+
+            string tokenEpic = await Herramientas.Sincronizar.EpicGames.CanjearCodigo(codigo);
+
+            if (string.IsNullOrEmpty(tokenEpic) == true)
+            {
+                sincronizacionOcupado = false;
+                sincronizacionMensaje = WebExtensions.I18n.GetMessage("String41");
+                StateHasChanged();
+                return;
+            }
+
+            HttpClient clienteJuegos = new HttpClient();
+            clienteJuegos.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", tokenEpic);
+
+            List<Herramientas.Sincronizar.EpicGames.EpicLibreriaJuego> registros = new List<Herramientas.Sincronizar.EpicGames.EpicLibreriaJuego>();
+            string cursor = null;
+            string textoIds = string.Empty;
+
+            do
+            {
+                sincronizacionMensaje = WebExtensions.I18n.GetMessage("String42");
+                StateHasChanged();
+
+                var url = Herramientas.Sincronizar.EpicGames.urlLibreria;
+                if (cursor != null)
+                {
+                    url += $"&cursor={cursor}";
+                }
+
+                var respuestaJuegos = await clienteJuegos.GetFromJsonAsync<Herramientas.Sincronizar.EpicGames.EpicLibreriaRespuesta>(url);
+                registros.AddRange(respuestaJuegos.Records);
+                cursor = respuestaJuegos.ResponseMetadata?.NextCursor;
+
+                if (respuestaJuegos.Records?.Count > 0)
+                {
+                    foreach (var juego in respuestaJuegos.Records)
+                    {
+                        if (string.IsNullOrEmpty(textoIds) == true)
+                        {
+                            textoIds = juego.Namespace;
+                        }
+                        else
+                        {
+                            textoIds = textoIds + "," + juego.Namespace;
+                        }
+                    }
+                }
+            }
+            while (string.IsNullOrEmpty(cursor) == false);
+
+            if (registros?.Count > 0)
+            {
+                HttpClient clienteWeb = new HttpClient();
+                var envio = await clienteWeb.PostAsJsonAsync("https://pepe.deals/api/epic/importar",
+                    new { Token = opciones.TokenUsuarioId, Juegos = registros });
+
+                if (envio.IsSuccessStatusCode == false)
+                {
+                    sincronizacionOcupado = false;
+                    sincronizacionMensaje = WebExtensions.I18n.GetMessage("String41");
+                    return;
+                }
+
+                await Extensiones.Storage.Local.Set(new { epicUltimaSync = DateTimeOffset.UtcNow });
+
+                sincronizacionMensaje = string.Format(WebExtensions.I18n.GetMessage("String43"), registros.Count);
+            }
+
+            sincronizacionOcupado = false;
+        }
+    }
+
+    private async Task EpicSincronizacionAuto(ChangeEventArgs e)
+    {
+        if (sincronizacionOcupado == false)
+        {
+            opciones.SincronizarEpicAuto = (bool)(e.Value ?? false);
+
+            if (opciones.SincronizarEpicAuto == true)
+            {
+                await Extensiones.Alarms.Create("epic", new() { DelayInMinutes = 1, PeriodInMinutes = 360 });
+            }
+
+            await Guardar();
+        }
+    }
+
+    #endregion
+
+    #region Amazon
+
+    private async Task AmazonSincronizacionManual()
+    {
+        if (sincronizacionOcupado == false)
+        {
+            sincronizacionOcupado = true;
+            sincronizacionMensaje = WebExtensions.I18n.GetMessage("String40");
+
+            string anterior = await LeerAmazonUltimaSync();
+            string actual = anterior;
+
+            await Extensiones.Storage.Local.Set(new { amazonConectar = DateTimeOffset.UtcNow });
+
+            // Se espera a que el service worker termine (máximo 2 minutos)
+            for (int i = 0; i < 40 && actual == anterior; i++)
+            {
+                await Task.Delay(3000);
+                StateHasChanged();
+                actual = await LeerAmazonUltimaSync();
+            }
+
+            if (actual == anterior)
+            {
+                sincronizacionMensaje = WebExtensions.I18n.GetMessage("String41");
+            }
+            else
+            {
+                var resultado = await Extensiones.Storage.Local.Get("amazonTotal");
+                sincronizacionMensaje = string.Format(WebExtensions.I18n.GetMessage("String43"), resultado.GetProperty("amazonTotal").GetInt32());
+            }
+
+            sincronizacionOcupado = false;
+        }
+    }
+
+    private async Task AmazonSincronizacionAuto(ChangeEventArgs e)
+    {
+        if (sincronizacionOcupado == false)
+        {
+            opciones.SincronizarAmazonAuto = (bool)(e.Value ?? false);
+
+            if (opciones.SincronizarAmazonAuto == true)
+            {
+                await Extensiones.Alarms.Create("amazon", new() { DelayInMinutes = 1, PeriodInMinutes = 360 });
+            }
+
+            await Guardar();
+        }
+    }
+
+    private async Task<string> LeerAmazonUltimaSync()
+    {
+        var resultado = await Extensiones.Storage.Local.Get("amazonUltimaSync");
+        return resultado.TryGetProperty("amazonUltimaSync", out var valor) ? valor.GetString() : null;
+    }
+
+    #endregion
+
+    #region EA
+
+    private async Task EASincronizacionManual()
+    {
+        if (sincronizacionOcupado == false)
+        {
+            sincronizacionOcupado = true;
+            sincronizacionMensaje = WebExtensions.I18n.GetMessage("String40");
+
+            string anterior = await LeerEAUltimaSync();
+            string actual = anterior;
+
+            await Extensiones.Storage.Local.Set(new { eaConectar = DateTimeOffset.UtcNow });
+
+            // Se espera a que el service worker termine (máximo 2 minutos)
+            for (int i = 0; i < 40 && actual == anterior; i++)
+            {
+                await Task.Delay(3000);
+                StateHasChanged();
+                actual = await LeerEAUltimaSync();
+            }
+
+            if (actual == anterior)
+            {
+                sincronizacionMensaje = WebExtensions.I18n.GetMessage("String41");
+            }
+            else
+            {
+                var resultado = await Extensiones.Storage.Local.Get("eaTotal");
+                sincronizacionMensaje = string.Format(WebExtensions.I18n.GetMessage("String43"), resultado.GetProperty("eaTotal").GetInt32());
+            }
+
+            sincronizacionOcupado = false;
+        }
+    }
+
+    private async Task EASincronizacionAuto(ChangeEventArgs e)
+    {
+        if (sincronizacionOcupado == false)
+        {
+            opciones.SincronizarEAAuto = (bool)(e.Value ?? false);
+
+            if (opciones.SincronizarEAAuto == true)
+            {
+                await Extensiones.Alarms.Create("ea", new() { DelayInMinutes = 1, PeriodInMinutes = 360 });
+            }
+
+            await Guardar();
+        }
+    }
+
+    private async Task<string> LeerEAUltimaSync()
+    {
+        var resultado = await Extensiones.Storage.Local.Get("eaUltimaSync");
+        return resultado.TryGetProperty("eaUltimaSync", out var valor) ? valor.GetString() : null;
+    }
+
+    #endregion
+
 }
