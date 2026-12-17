@@ -12,5 +12,6 @@
 		public bool SincronizarEpicAuto { get; set; } = false;
 		public bool SincronizarAmazonAuto { get; set; } = false;
 		public bool SincronizarEAAuto { get; set; } = false;
+		public bool SincronizarBlizzardAuto { get; set; } = false;
 	}
 }

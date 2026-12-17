@@ -27,7 +27,6 @@
 
     body {
         margin: 0;
-        font-family: 'Inter', Sans-serif;
         background: linear-gradient(180deg, var(--fondoSubsubcabecera) 0%, var(--fondoSubcabecera) 211.07%);
         min-height: 100vh;
         color: var(--colorTexto);
@@ -45,7 +44,6 @@
 
     .pepeizq-opciones-titulo {
         font-size: 20px;
-        font-weight: 600;
     }
 
     .pepeizq-opciones-seccion {
@@ -69,7 +67,7 @@
         text-align: center;
         cursor: pointer;
         background-color: var(--fondoBotonPequeño);
-        border: 2px solid var(--fondoBotonPequeño);
+        border: 1px solid var(--fondoBotonPequeño);
         padding: 10px 15px;
         color: var(--colorTexto);
         transition: transform .2s, background-color .2s, border-color .2s;
@@ -82,10 +80,9 @@
         }
 
         .pepeizq-divisa-boton.activo {
-            background-color: var(--fondoBoton);
-            border-color: var(--colorEnlaceHover);
-            color: var(--colorTextoHover);
-            font-weight: 600;
+            background-color: rgba(255,255,255,.1);
+            border-color: rgba(255,255,255,.5);
+            color: rgba(255,255,255,.9);
         }
 
     .pepeizq-checkbox-fila {
@@ -93,7 +90,7 @@
         align-items: center;
         gap: 10px;
         cursor: pointer;
-        background: color-mix(in srgb, var(--fondoSubsubcabecera) 25%, var(--fondoBotonPequeño));
+        background-color: var(--fondoBotonPequeño);
         padding: 10px 15px;
         border-radius: 5px;
         transition: background-color .2s;
@@ -106,7 +103,7 @@
     .pepeizq-checkbox-fila input[type="checkbox"] {
         width: 18px;
         height: 18px;
-        accent-color: var(--fondoBoton);
+        accent-color: rgba(255,255,255,.2);
         cursor: pointer;
     }
 
@@ -189,227 +186,294 @@
 </style>
 
 <div class="pepeizq-opciones-contenedor">
-    <div style="display: flex; align-items: center; gap: 20px; padding: 20px 30px; background-color: rgba(0,0,0,.2);">
-        <img src="@(urlBase)/favicon.png" style="max-width: 40px; max-height: 40px; display: flex;" />
+    <div style="padding: 20px 30px; background-color: rgba(0,0,0,.25); display: flex; flex-direction: column; gap: 25px;">
+        <div style="display: flex; align-items: center; gap: 20px; ">
+            <img src="@(urlBase)/favicon.png" style="max-width: 40px; max-height: 40px; display: flex; border: 1px solid rgba(255,255,255,.15); border-radius: 5px;" />
 
-        <div class="pepeizq-opciones-titulo">@WebExtensions.I18n.GetMessage("String20")</div>
+            <div class="pepeizq-opciones-titulo">@WebExtensions.I18n.GetMessage("String20")</div>
+        </div>
+
+        <div class="pepeizq-divisa-grupo" style="gap: 15px;">
+            <div class="pepeizq-divisa-boton @(seccionActiva == "cuenta" ? "activo" : "")" @onclick='() => seccionActiva = "cuenta"'>Cuenta</div>
+            <div class="pepeizq-divisa-boton @(seccionActiva == "notificaciones" ? "activo" : "")" @onclick='() => seccionActiva = "notificaciones"'>Notificaciones</div>
+            <div class="pepeizq-divisa-boton @(seccionActiva == "ajustes" ? "activo" : "")" @onclick='() => seccionActiva = "ajustes"'>Ajustes</div>
+        </div>
     </div>
 
     <div style="padding: 25px 30px; display: flex; flex-direction: column; gap: 25px;">
-        @if (string.IsNullOrEmpty(opciones.Id) == false)
+        @if (seccionActiva == "cuenta")
         {
-            <div class="pepeizq-opciones-seccion">
-                <div class="pepeizq-opciones-etiqueta">@WebExtensions.I18n.GetMessage("String38")</div>
+            @if (string.IsNullOrEmpty(opciones.Id) == false)
+            {
+                <div class="pepeizq-opciones-seccion">
+                    <div class="pepeizq-opciones-etiqueta">@WebExtensions.I18n.GetMessage("String38")</div>
 
-                <div style="display: flex; align-items: center; gap: 15px; background: var(--fondoBotonPequeño); padding: 10px 15px; border-radius: 5px;">
-                    <img src="@opciones.Avatar" style="width: 30px; height: 30px;" />
-                    <span>@opciones.Correo</span>
+                    <div style="display: flex; align-items: center; gap: 15px; background: var(--fondoBotonPequeño); padding: 10px 15px; border-radius: 5px;">
+                        <img src="@opciones.Avatar" style="width: 30px; height: 30px;" />
+                        <span>@opciones.Correo</span>
 
-                    <button @onclick="EliminarCuenta" disabled="@sincronizacionOcupado" class="pepeizq-boton-icono girar" style="margin-left: auto;">
-                        <div style="width: 22px; height: 22px;">
-                            <svg class="svg-icono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" style="fill: var(--colorTexto);">
-                                <path d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z" />
-                            </svg>
+                        <button @onclick="EliminarCuenta" disabled="@sincronizacionOcupado" class="pepeizq-boton-icono girar" style="margin-left: auto;">
+                            <div style="width: 22px; height: 22px;">
+                                <svg class="svg-icono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" style="fill: var(--colorTexto);">
+                                    <path d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z" />
+                                </svg>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pepeizq-opciones-seccion">
+                    <div class="pepeizq-opciones-etiqueta">@WebExtensions.I18n.GetMessage("String39")</div>
+
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <div style="@(mostrarEpic == true ? "border: 1px solid rgba(255,255,255,.4); border-radius: 5px; overflow: hidden;" : "")">
+                            <button class="pepeizq-divisa-boton @(mostrarEpic == true ? "activo" : "")" disabled="@sincronizacionOcupado" @onclick="MostrarEpic" style="width: 100%; @(mostrarEpic == true ? "border: 0; border-radius: 0;" : "")">
+                                <div style="display: flex; align-items: center; gap: 15px;">
+                                    <img src="@(urlBase)/imagenes/iconos/epic.webp" style="width: 30px; height: 30px; display: flex;" />
+
+                                    <div style="font-size: 16px;">
+                                        Epic Games
+                                    </div>
+                                </div>
+                            </button>
+
+                            @if (mostrarEpic == true)
+                            {
+                                <div style="display: flex; flex-direction: column; gap: 10px; padding: 10px; background-color: rgba(0,0,0,.15);">
+                                    <button @onclick="EpicSincronizacionManual" disabled="@sincronizacionOcupado" class="pepeizq-divisa-boton" style="text-align: left;">
+                                        <div style="font-size: 16px;">
+                                            @WebExtensions.I18n.GetMessage("String44")
+                                        </div>
+                                    </button>
+
+                                    @if (sincronizacionOcupado == true || string.IsNullOrEmpty(sincronizacionMensaje) == false)
+                                    {
+                                        <div style="display: flex; align-items: center; gap: 15px; padding: 5px 15px;">
+                                            @if (sincronizacionOcupado == true)
+                                            {
+                                                <div class="pepeizq-cargando" />
+                                            }
+
+                                            @if (string.IsNullOrEmpty(sincronizacionMensaje) == false)
+                                            {
+                                                <div style="font-size: 16px;">
+                                                    @sincronizacionMensaje
+                                                </div>
+                                            }
+                                        </div>
+                                    }
+
+                                    <label class="pepeizq-checkbox-fila">
+                                        <input type="checkbox" checked="@opciones.SincronizarEpicAuto" @onchange="EpicSincronizacionAuto" disabled="@sincronizacionOcupado" />
+                                        <span>@WebExtensions.I18n.GetMessage("String45")</span>
+                                    </label>
+
+                                    @if (string.IsNullOrEmpty(epicUltimaSincronizacion) == false)
+                                    {
+                                        <div style="font-size: 16px; padding: 5px 15px;">🕒 @epicUltimaSincronizacion</div>
+                                    }
+                                </div>
+                            }
                         </div>
-                    </button>
-                </div>
-            </div>
-
-            <div class="pepeizq-opciones-seccion">
-                <div class="pepeizq-opciones-etiqueta">@WebExtensions.I18n.GetMessage("String39")</div>
-
-                <div style="display: flex; flex-direction: column; gap: 10px;">
-                    <div style="@(mostrarEpic == true ? "border: 1px solid var(--colorEnlaceHover); border-radius: 5px; overflow: hidden;" : "")">
-                        <button class="pepeizq-divisa-boton @(mostrarEpic == true ? "activo" : "")" disabled="@sincronizacionOcupado" @onclick="MostrarEpic" style="width: 100%; @(mostrarEpic == true ? "border: 0; border-radius: 0;" : "")">
-                            <div style="display: flex; align-items: center; gap: 15px;">
-                                <img src="@(urlBase)/imagenes/iconos/epic.webp" style="width: 30px; height: 30px; display: flex;" />
-
-                                <div style="font-size: 16px;">
-                                    Epic Games
-                                </div>
-                            </div>
-                        </button>
-
-                        @if (mostrarEpic == true)
-                        {
-                            <div style="display: flex; flex-direction: column; gap: 10px; padding: 10px; background-color: rgba(255,255,255,.05);">
-                                <button @onclick="EpicSincronizacionManual" disabled="@sincronizacionOcupado" class="pepeizq-divisa-boton" style="text-align: left;">
-                                    <div style="font-size: 16px;">
-                                        @WebExtensions.I18n.GetMessage("String44")
-                                    </div>    
-                                </button>
-
-                                @if (sincronizacionOcupado == true || string.IsNullOrEmpty(sincronizacionMensaje) == false)
-                                {
-                                    <div style="display: flex; align-items: center; gap: 15px; padding: 5px 15px;">
-                                        @if (sincronizacionOcupado == true)
-                                        {
-                                            <div class="pepeizq-cargando" />
-                                        }
-
-                                        @if (string.IsNullOrEmpty(sincronizacionMensaje) == false)
-                                        {
-                                            <div style="font-size: 16px;">
-                                                @sincronizacionMensaje
-                                            </div>
-                                        }
-                                    </div>
-                                }
-
-                                <label class="pepeizq-checkbox-fila">
-                                    <input type="checkbox" checked="@opciones.SincronizarEpicAuto" @onchange="EpicSincronizacionAuto" disabled="@sincronizacionOcupado" />
-                                    <span>@WebExtensions.I18n.GetMessage("String45")</span>
-                                </label>
-
-                                @if (string.IsNullOrEmpty(epicUltimaSincronizacion) == false)
-                                {
-                                    <div style="font-size: 16px; padding: 5px 15px;">🕒 @epicUltimaSincronizacion</div>
-                                }
-                            </div>
-                        }
-                    </div>                    
                 
-                    <div style="@(mostrarAmazon == true ? "border: 1px solid var(--colorEnlaceHover); border-radius: 5px; overflow: hidden;" : "")">
-                        <button class="pepeizq-divisa-boton @(mostrarAmazon == true ? "activo" : "")" disabled="@sincronizacionOcupado" @onclick="MostrarAmazon" style="width: 100%; @(mostrarAmazon == true ? "border: 0; border-radius: 0;" : "")">
-                            <div style="display: flex; align-items: center; gap: 15px;">
-                                <img src="@(urlBase)/imagenes/iconos/amazon.webp" style="width: 30px; height: 30px; display: flex;" />
+                        <div style="@(mostrarAmazon == true ? "border: 1px solid rgba(255,255,255,.4); border-radius: 5px; overflow: hidden;" : "")">
+                            <button class="pepeizq-divisa-boton @(mostrarAmazon == true ? "activo" : "")" disabled="@sincronizacionOcupado" @onclick="MostrarAmazon" style="width: 100%; @(mostrarAmazon == true ? "border: 0; border-radius: 0;" : "")">
+                                <div style="display: flex; align-items: center; gap: 15px;">
+                                    <img src="@(urlBase)/imagenes/iconos/amazon.webp" style="width: 30px; height: 30px; display: flex;" />
 
-                                <div style="font-size: 16px;">
-                                    Amazon
-                                </div>
-                            </div>
-                        </button>
-
-                        @if (mostrarAmazon == true)
-                        {
-                            <div style="display: flex; flex-direction: column; gap: 10px; padding: 10px; background-color: rgba(255,255,255,.05);">
-                                <button @onclick="AmazonSincronizacionManual" disabled="@sincronizacionOcupado" class="pepeizq-divisa-boton" style="text-align: left;">
                                     <div style="font-size: 16px;">
-                                        @WebExtensions.I18n.GetMessage("String44")
+                                        Amazon
                                     </div>
-                                </button>
+                                </div>
+                            </button>
 
-                                @if (sincronizacionOcupado == true || string.IsNullOrEmpty(sincronizacionMensaje) == false)
-                                {
-                                    <div style="display: flex; align-items: center; gap: 15px; padding: 5px 15px;">
-                                        @if (sincronizacionOcupado == true)
-                                        {
-                                            <div class="pepeizq-cargando" />
-                                        }
+                            @if (mostrarAmazon == true)
+                            {
+                                <div style="display: flex; flex-direction: column; gap: 10px; padding: 10px; background-color: rgba(0,0,0,.15);">
+                                    <button @onclick="AmazonSincronizacionManual" disabled="@sincronizacionOcupado" class="pepeizq-divisa-boton" style="text-align: left;">
+                                        <div style="font-size: 16px;">
+                                            @WebExtensions.I18n.GetMessage("String44")
+                                        </div>
+                                    </button>
 
-                                        @if (string.IsNullOrEmpty(sincronizacionMensaje) == false)
-                                        {
-                                            <div style="font-size: 16px;">
-                                                @sincronizacionMensaje
-                                            </div>
-                                        }
-                                    </div>
-                                }
+                                    @if (sincronizacionOcupado == true || string.IsNullOrEmpty(sincronizacionMensaje) == false)
+                                    {
+                                        <div style="display: flex; align-items: center; gap: 15px; padding: 5px 15px;">
+                                            @if (sincronizacionOcupado == true)
+                                            {
+                                                <div class="pepeizq-cargando" />
+                                            }
 
-                                <label class="pepeizq-checkbox-fila">
-                                    <input type="checkbox" checked="@opciones.SincronizarAmazonAuto" @onchange="AmazonSincronizacionAuto" disabled="@sincronizacionOcupado" />
-                                    <span>@WebExtensions.I18n.GetMessage("String45")</span>
-                                </label>
+                                            @if (string.IsNullOrEmpty(sincronizacionMensaje) == false)
+                                            {
+                                                <div style="font-size: 16px;">
+                                                    @sincronizacionMensaje
+                                                </div>
+                                            }
+                                        </div>
+                                    }
 
-                                @if (string.IsNullOrEmpty(amazonUltimaSincronizacion) == false)
-                                {
-                                    <div style="font-size: 16px; padding: 5px 15px;">🕒 @amazonUltimaSincronizacion</div>
-                                }
-                            </div>
-                        }
-                    </div>
+                                    <label class="pepeizq-checkbox-fila">
+                                        <input type="checkbox" checked="@opciones.SincronizarAmazonAuto" @onchange="AmazonSincronizacionAuto" disabled="@sincronizacionOcupado" />
+                                        <span>@WebExtensions.I18n.GetMessage("String45")</span>
+                                    </label>
+
+                                    @if (string.IsNullOrEmpty(amazonUltimaSincronizacion) == false)
+                                    {
+                                        <div style="font-size: 16px; padding: 5px 15px;">🕒 @amazonUltimaSincronizacion</div>
+                                    }
+                                </div>
+                            }
+                        </div>
                 
-                    <div style="@(mostrarEA == true ? "border: 1px solid var(--colorEnlaceHover); border-radius: 5px; overflow: hidden;" : "")">
-                        <button class="pepeizq-divisa-boton @(mostrarEA == true ? "activo" : "")" disabled="@sincronizacionOcupado" @onclick="MostrarEA" style="width: 100%; @(mostrarEA == true ? "border: 0; border-radius: 0;" : "")">
-                            <div style="display: flex; align-items: center; gap: 15px;">
-                                <img src="@(urlBase)/imagenes/iconos/ea.webp" style="width: 30px; height: 30px; display: flex;" />
+                        <div style="@(mostrarEA == true ? "border: 1px solid rgba(255,255,255,.4); border-radius: 5px; overflow: hidden;" : "")">
+                            <button class="pepeizq-divisa-boton @(mostrarEA == true ? "activo" : "")" disabled="@sincronizacionOcupado" @onclick="MostrarEA" style="width: 100%; @(mostrarEA == true ? "border: 0; border-radius: 0;" : "")">
+                                <div style="display: flex; align-items: center; gap: 15px;">
+                                    <img src="@(urlBase)/imagenes/iconos/ea.webp" style="width: 30px; height: 30px; display: flex;" />
 
-                                <div style="font-size: 16px;">
-                                    EA
-                                </div>
-                            </div>
-                        </button>
-
-                        @if (mostrarEA == true)
-                        {
-                            <div style="display: flex; flex-direction: column; gap: 10px; padding: 10px; background-color: rgba(255,255,255,.05);">
-                                <button @onclick="EASincronizacionManual" disabled="@sincronizacionOcupado" class="pepeizq-divisa-boton" style="text-align: left;">
                                     <div style="font-size: 16px;">
-                                        @WebExtensions.I18n.GetMessage("String44")
+                                        EA
                                     </div>
-                                </button>
+                                </div>
+                            </button>
 
-                                @if (sincronizacionOcupado == true || string.IsNullOrEmpty(sincronizacionMensaje) == false)
-                                {
-                                    <div style="display: flex; align-items: center; gap: 15px; padding: 5px 15px;">
-                                        @if (sincronizacionOcupado == true)
-                                        {
-                                            <div class="pepeizq-cargando" />
-                                        }
+                            @if (mostrarEA == true)
+                            {
+                                <div style="display: flex; flex-direction: column; gap: 10px; padding: 10px; background-color: rgba(0,0,0,.15);">
+                                    <button @onclick="EASincronizacionManual" disabled="@sincronizacionOcupado" class="pepeizq-divisa-boton" style="text-align: left;">
+                                        <div style="font-size: 16px;">
+                                            @WebExtensions.I18n.GetMessage("String44")
+                                        </div>
+                                    </button>
 
-                                        @if (string.IsNullOrEmpty(sincronizacionMensaje) == false)
-                                        {
-                                            <div style="font-size: 16px;">
-                                                @sincronizacionMensaje
-                                            </div>
-                                        }
+                                    @if (sincronizacionOcupado == true || string.IsNullOrEmpty(sincronizacionMensaje) == false)
+                                    {
+                                        <div style="display: flex; align-items: center; gap: 15px; padding: 5px 15px;">
+                                            @if (sincronizacionOcupado == true)
+                                            {
+                                                <div class="pepeizq-cargando" />
+                                            }
+
+                                            @if (string.IsNullOrEmpty(sincronizacionMensaje) == false)
+                                            {
+                                                <div style="font-size: 16px;">
+                                                    @sincronizacionMensaje
+                                                </div>
+                                            }
+                                        </div>
+                                    }
+
+                                    <label class="pepeizq-checkbox-fila">
+                                        <input type="checkbox" checked="@opciones.SincronizarEAAuto" @onchange="EASincronizacionAuto" disabled="@sincronizacionOcupado" />
+                                        <span>@WebExtensions.I18n.GetMessage("String45")</span>
+                                    </label>
+
+                                    @if (string.IsNullOrEmpty(eaUltimaSincronizacion) == false)
+                                    {
+                                        <div style="font-size: 16px; padding: 5px 15px;">🕒 @eaUltimaSincronizacion</div>
+                                    }
+                                </div>
+                            }
+                        </div>
+                
+                        <div style="@(mostrarBlizzard == true ? "border: 1px solid rgba(255,255,255,.4); border-radius: 5px; overflow: hidden;" : "")">
+                            <button class="pepeizq-divisa-boton @(mostrarBlizzard == true ? "activo" : "")" disabled="@sincronizacionOcupado" @onclick="MostrarBlizzard" style="width: 100%; @(mostrarBlizzard == true ? "border: 0; border-radius: 0;" : "")">
+                                <div style="display: flex; align-items: center; gap: 15px;">
+                                    <img src="@(urlBase)/imagenes/iconos/battlenet.webp" style="width: 30px; height: 30px; display: flex;" />
+
+                                    <div style="font-size: 16px;">
+                                        Battle.net
                                     </div>
-                                }
+                                </div>
+                            </button>
 
-                                <label class="pepeizq-checkbox-fila">
-                                    <input type="checkbox" checked="@opciones.SincronizarEAAuto" @onchange="EASincronizacionAuto" disabled="@sincronizacionOcupado" />
-                                    <span>@WebExtensions.I18n.GetMessage("String45")</span>
-                                </label>
+                            @if (mostrarBlizzard == true)
+                            {
+                                <div style="display: flex; flex-direction: column; gap: 10px; padding: 10px; background-color: rgba(0,0,0,.15);">
+                                    <button @onclick="BlizzardSincronizacionManual" disabled="@sincronizacionOcupado" class="pepeizq-divisa-boton" style="text-align: left;">
+                                        <div style="font-size: 16px;">
+                                            @WebExtensions.I18n.GetMessage("String44")
+                                        </div>
+                                    </button>
 
-                                @if (string.IsNullOrEmpty(eaUltimaSincronizacion) == false)
-                                {
-                                    <div style="font-size: 16px; padding: 5px 15px;">🕒 @eaUltimaSincronizacion</div>
-                                }
-                            </div>
-                        }
+                                    @if (sincronizacionOcupado == true || string.IsNullOrEmpty(sincronizacionMensaje) == false)
+                                    {
+                                        <div style="display: flex; align-items: center; gap: 15px; padding: 5px 15px;">
+                                            @if (sincronizacionOcupado == true)
+                                            {
+                                                <div class="pepeizq-cargando" />
+                                            }
+
+                                            @if (string.IsNullOrEmpty(sincronizacionMensaje) == false)
+                                            {
+                                                <div style="font-size: 16px;">
+                                                    @sincronizacionMensaje
+                                                </div>
+                                            }
+                                        </div>
+                                    }
+
+                                    <label class="pepeizq-checkbox-fila">
+                                        <input type="checkbox" checked="@opciones.SincronizarBlizzardAuto" @onchange="BlizzardSincronizacionAuto" disabled="@sincronizacionOcupado" />
+                                        <span>@WebExtensions.I18n.GetMessage("String45")</span>
+                                    </label>
+
+                                    @if (string.IsNullOrEmpty(blizzardUltimaSincronizacion) == false)
+                                    {
+                                        <div style="font-size: 16px; padding: 5px 15px;">🕒 @blizzardUltimaSincronizacion</div>
+                                    }
+                                </div>
+                            }
+                        </div>
                     </div>
                 </div>
-            </div>
+            }
+            else
+            {
+                <div class="pepeizq-opciones-seccion">
+                    <div class="pepeizq-opciones-etiqueta">Token</div>
+
+                    <input type="password" class="pepeizq-input" value="@opciones.TokenUsuarioId" placeholder="Token" autocomplete="off" spellcheck="false" @onchange="e => CambiarToken(e.Value?.ToString()?.Trim() ?? string.Empty)" />
+    
+                    @if (tokenNoValido == true)
+                    {
+                        <div class="pepeizq-opciones-etiqueta">@WebExtensions.I18n.GetMessage("String47")</div>
+                    }
+                </div>
+            }
+        }
+        else if (seccionActiva == "notificaciones")
+        {
+            <div>test</div>
         }
         else
         {
             <div class="pepeizq-opciones-seccion">
-                <div class="pepeizq-opciones-etiqueta">Token</div>
+                <div class="pepeizq-opciones-etiqueta">@WebExtensions.I18n.GetMessage("String21")</div>
+                <div class="pepeizq-divisa-grupo">
+                    <div class="pepeizq-divisa-boton @(opciones.Divisa == "eu" ? "activo" : "")" @onclick='() => CambiarDivisa("eu")'>
+                        € @WebExtensions.I18n.GetMessage("String22")
+                    </div>
+                    <div class="pepeizq-divisa-boton @(opciones.Divisa == "us" ? "activo" : "")" @onclick='() => CambiarDivisa("us")'>
+                        $ @WebExtensions.I18n.GetMessage("String23")
+                    </div>
+                </div>
+            </div>
 
-                <input type="password" class="pepeizq-input" value="@opciones.TokenUsuarioId" placeholder="Token" autocomplete="off" spellcheck="false" @onchange="e => CambiarToken(e.Value?.ToString()?.Trim() ?? string.Empty)" />
-    
-                @if (tokenNoValido == true)
-                {
-                    <div class="pepeizq-opciones-etiqueta">@WebExtensions.I18n.GetMessage("String47")</div>
-                }
+            <div class="pepeizq-opciones-seccion">
+                <div class="pepeizq-opciones-etiqueta">@WebExtensions.I18n.GetMessage("String24")</div>
+
+                <label class="pepeizq-checkbox-fila">
+                    <input type="checkbox" checked="@opciones.MostrarTiendasNoOficiales" @onchange="e => CambiarBooleano(e, v => opciones.MostrarTiendasNoOficiales = v)" />
+                    <span>@WebExtensions.I18n.GetMessage("String25")</span>
+                </label>
+
+                <label class="pepeizq-checkbox-fila">
+                    <input type="checkbox" checked="@opciones.MostrarTiendasMarketplaces" @onchange="e => CambiarBooleano(e, v => opciones.MostrarTiendasMarketplaces = v)" />
+                    <span>@WebExtensions.I18n.GetMessage("String26")</span>
+                </label>
             </div>
         }
-
-        <div class="pepeizq-opciones-seccion">
-            <div class="pepeizq-opciones-etiqueta">@WebExtensions.I18n.GetMessage("String21")</div>
-            <div class="pepeizq-divisa-grupo">
-                <div class="pepeizq-divisa-boton @(opciones.Divisa == "eu" ? "activo" : "")" @onclick='() => CambiarDivisa("eu")'>
-                    € @WebExtensions.I18n.GetMessage("String22")
-                </div>
-                <div class="pepeizq-divisa-boton @(opciones.Divisa == "us" ? "activo" : "")" @onclick='() => CambiarDivisa("us")'>
-                    $ @WebExtensions.I18n.GetMessage("String23")
-                </div>
-            </div>
-        </div>
-
-        <div class="pepeizq-opciones-seccion">
-            <div class="pepeizq-opciones-etiqueta">@WebExtensions.I18n.GetMessage("String24")</div>
-
-            <label class="pepeizq-checkbox-fila">
-                <input type="checkbox" checked="@opciones.MostrarTiendasNoOficiales" @onchange="e => CambiarBooleano(e, v => opciones.MostrarTiendasNoOficiales = v)" />
-                <span>@WebExtensions.I18n.GetMessage("String25")</span>
-            </label>
-
-            <label class="pepeizq-checkbox-fila">
-                <input type="checkbox" checked="@opciones.MostrarTiendasMarketplaces" @onchange="e => CambiarBooleano(e, v => opciones.MostrarTiendasMarketplaces = v)" />
-                <span>@WebExtensions.I18n.GetMessage("String26")</span>
-            </label>
-        </div>
 
         @if (string.IsNullOrEmpty(mensajeGuardado) == false)
         {
@@ -421,6 +485,8 @@
 @code {
 
     #nullable disable
+
+    private string seccionActiva = "cuenta";
 
     private OpcionesUsuario opciones = new();
 
@@ -552,6 +618,7 @@
         {
             mostrarAmazon = false;
             mostrarEA = false;
+            mostrarBlizzard = false;
         }
 
         if (mostrarEpic == true && opciones?.SincronizarEpicAuto == true)
@@ -584,6 +651,7 @@
         {
             mostrarEpic = false;
             mostrarEA = false;
+            mostrarBlizzard = false;
         }
 
         if (mostrarAmazon == true && opciones?.SincronizarAmazonAuto == true)
@@ -616,6 +684,7 @@
         {
             mostrarEpic = false;
             mostrarAmazon = false;
+            mostrarBlizzard = false;
         }
 
         if (mostrarEA == true && opciones?.SincronizarEAAuto == true)
@@ -628,6 +697,39 @@
                 {
                     await using var modulo = await JavaScript.InvokeAsync<IJSObjectReference>("import", "/fecha.js");
                     eaUltimaSincronizacion = await modulo.InvokeAsync<string>("haceTiempo", valor.GetString());
+                }
+                catch { }
+            }
+        }
+    }
+
+    private bool mostrarBlizzard = false;
+    private string blizzardUltimaSincronizacion = string.Empty;
+
+    private async Task MostrarBlizzard()
+    {
+        mostrarBlizzard = !mostrarBlizzard;
+
+        sincronizacionMensaje = null;
+        blizzardUltimaSincronizacion = null;
+
+        if (mostrarBlizzard == true)
+        {
+            mostrarEpic = false;
+            mostrarEA = false;
+            mostrarAmazon = false;
+        }
+
+        if (mostrarBlizzard == true && opciones?.SincronizarBlizzardAuto == true)
+        {
+            var resultado = await Extensiones.Storage.Local.Get("blizzardUltimaSync");
+
+            if (resultado.TryGetProperty("blizzardUltimaSync", out var valor))
+            {
+                try
+                {
+                    await using var modulo = await JavaScript.InvokeAsync<IJSObjectReference>("import", "/fecha.js");
+                    blizzardUltimaSincronizacion = await modulo.InvokeAsync<string>("haceTiempo", valor.GetString());
                 }
                 catch { }
             }
@@ -869,6 +971,65 @@
     {
         var resultado = await Extensiones.Storage.Local.Get("eaUltimaSync");
         return resultado.TryGetProperty("eaUltimaSync", out var valor) ? valor.GetString() : null;
+    }
+
+    #endregion
+
+    #region EA
+
+    private async Task BlizzardSincronizacionManual()
+    {
+        if (sincronizacionOcupado == false)
+        {
+            sincronizacionOcupado = true;
+            sincronizacionMensaje = WebExtensions.I18n.GetMessage("String40");
+
+            string anterior = await LeerBlizzardUltimaSync();
+            string actual = anterior;
+
+            await Extensiones.Storage.Local.Set(new { blizzardConectar = DateTimeOffset.UtcNow });
+
+            // Se espera a que el service worker termine (máximo 2 minutos)
+            for (int i = 0; i < 40 && actual == anterior; i++)
+            {
+                await Task.Delay(3000);
+                StateHasChanged();
+                actual = await LeerBlizzardUltimaSync();
+            }
+
+            if (actual == anterior)
+            {
+                sincronizacionMensaje = WebExtensions.I18n.GetMessage("String41");
+            }
+            else
+            {
+                var resultado = await Extensiones.Storage.Local.Get("blizzardTotal");
+                sincronizacionMensaje = string.Format(WebExtensions.I18n.GetMessage("String43"), resultado.GetProperty("blizzardTotal").GetInt32());
+            }
+
+            sincronizacionOcupado = false;
+        }
+    }
+
+    private async Task BlizzardSincronizacionAuto(ChangeEventArgs e)
+    {
+        if (sincronizacionOcupado == false)
+        {
+            opciones.SincronizarBlizzardAuto = (bool)(e.Value ?? false);
+
+            if (opciones.SincronizarBlizzardAuto == true)
+            {
+                await Extensiones.Alarms.Create("blizzard", new() { DelayInMinutes = 1, PeriodInMinutes = 360 });
+            }
+
+            await Guardar();
+        }
+    }
+
+    private async Task<string> LeerBlizzardUltimaSync()
+    {
+        var resultado = await Extensiones.Storage.Local.Get("blizzardUltimaSync");
+        return resultado.TryGetProperty("blizzardUltimaSync", out var valor) ? valor.GetString() : null;
     }
 
     #endregion

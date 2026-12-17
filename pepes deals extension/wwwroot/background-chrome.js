@@ -2,6 +2,7 @@
 import "./sync-epic.js";
 import "./sync-amazon.js";
 import "./sync-ea.js";
+import "./sync-blizzard.js";
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 

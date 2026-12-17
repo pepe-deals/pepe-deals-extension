@@ -17,7 +17,7 @@
   },
   "background": {
     "service_worker": "background-chrome.js",
-    "scripts": [ "background-firefox.js" ], //comentar para edge
+    "scripts": [ "background-firefox.js" ],
     "type": "module"
   },
   "host_permissions": [
@@ -32,6 +32,7 @@
     "https://gaming.amazon.com/*",
     "https://accounts.ea.com/*",
     "https://service-aggregation-layer.juno.ea.com/*",
+    "https://account.battle.net/*",
     "https://pepe.deals/*"
   ],
   "permissions": [ "storage", "contextMenus", "alarms", "notifications" ],

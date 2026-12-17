@@ -1,5 +1,12 @@
-﻿html, body {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+﻿@font-face {
+    font-family: 'Motiva Sans';
+    src: url('/fuente/MotivaSansRegular.woff2') format('woff2');
+    font-style: normal;
+    font-display: swap;
+}
+
+html, body {
+    font-family: 'Motiva Sans', sans-serif;
 }
 
 h1:focus {

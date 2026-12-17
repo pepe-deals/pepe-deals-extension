@@ -8,10 +8,15 @@
 
   <ItemGroup>
     <Content Remove="wwwroot\fecha.js" />
+    <Content Remove="wwwroot\fuente\MotivaSansRegular.ttf" />
+    <Content Remove="wwwroot\fuente\MotivaSansRegular.woff2" />
     <Content Remove="wwwroot\imagenes\iconos\amazon.webp" />
+    <Content Remove="wwwroot\imagenes\iconos\battlenet.webp" />
     <Content Remove="wwwroot\imagenes\iconos\ea.webp" />
     <Content Remove="wwwroot\index.html" />
+    <Content Remove="wwwroot\noticias.js" />
     <Content Remove="wwwroot\sync-amazon.js" />
+    <Content Remove="wwwroot\sync-blizzard.js" />
     <Content Remove="wwwroot\sync-ea.js" />
     <Content Remove="wwwroot\sync-epic.js" />
   </ItemGroup>
