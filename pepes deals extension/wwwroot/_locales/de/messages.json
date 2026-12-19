@@ -48,6 +48,16 @@
   "String45": { "message": "Automatische Synchronisierung" },
   "String46": { "message": "{0} konnte nicht synchronisiert werden" },
   "String47": { "message": "Ungültiges Token oder Verbindungsfehler" },
+  "String48": { "message": "Konto" },
+  "String49": { "message": "Benachrichtigungen" },
+  "String50": { "message": "Einstellungen" },
+  "String51": { "message": "Nachricht" },
+  "String52": { "message": "Auf der Website pepe.deals können Sie Benachrichtigungen mit den neuesten Nachrichten erhalten, darunter die neuesten Pakete oder kostenlosen Spiele, die Sie kostenlos in Anspruch nehmen können." },
+  "String53": { "message": "Nachrichtensprache" },
+  "String54": { "message": "Sie können ein Konto bei pepe.deals registrieren und Ihre Spiele von verschiedenen PC-Gaming-Plattformen synchronisieren." },
+  "String55": { "message": "Willkommen" },
+  "String56": { "message": "Die Erweiterung umfasst Optionen zum Konfigurieren von Benachrichtigungen, zum Synchronisieren mit pepe.deals, zum Festlegen der Währung und zum Auswählen, ob inoffizielle Geschäfte und Marktplätze angezeigt werden sollen." },
+  "String57": { "message": "Die Erweiterung ist ebenfalls Open Source. Wenn Sie Zweifel an einer bestimmten Funktion haben, können Sie den Code untersuchen, um zu sehen, was sie bewirkt." },
   "Calculator0": { "message": "Vor 1 Sekunde" },
   "Calculator1": { "message": "{0} Sekunden" },
   "Calculator2": { "message": "{0} Minuten" },
@@ -65,7 +75,5 @@
   "Calculator14": { "message": "Vor 1 Monat und 1 Tag" },
   "Calculator15": { "message": "Vor 1 Monat" },
   "Calculator16": { "message": "Vor 1 Tag und 1 Stunde" },
-  "Calculator17": {
-    "message": "Vor 1 Tag"
-  }
+  "Calculator17": { "message": "Vor 1 Tag" }
 }

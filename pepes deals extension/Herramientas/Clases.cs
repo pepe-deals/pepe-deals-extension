@@ -13,5 +13,7 @@
 		public bool SincronizarAmazonAuto { get; set; } = false;
 		public bool SincronizarEAAuto { get; set; } = false;
 		public bool SincronizarBlizzardAuto { get; set; } = false;
+		public bool NoticiasNotificaciones { get; set; } = false;
+		public string NoticiasIdioma { get; set; } = "en";
 	}
 }

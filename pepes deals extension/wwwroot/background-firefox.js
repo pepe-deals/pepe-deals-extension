@@ -3,6 +3,7 @@ import "./sync-epic.js";
 import "./sync-amazon.js";
 import "./sync-ea.js";
 import "./sync-blizzard.js";
+import "./noticias.js";
 
 browser.runtime.onMessage.addListener(async (msg) => {
     if (msg.action === "ObtenerHtml") {

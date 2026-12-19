@@ -3,6 +3,7 @@ import "./sync-epic.js";
 import "./sync-amazon.js";
 import "./sync-ea.js";
 import "./sync-blizzard.js";
+import "./noticias.js";
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 

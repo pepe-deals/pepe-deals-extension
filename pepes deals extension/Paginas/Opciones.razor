@@ -5,7 +5,10 @@
 @using System.Net.Http.Headers
 @using System.Net.Http.Json
 @using System.Text.Json
+@using System.Text.RegularExpressions
 @using WebExtensions.Net
+
+<PageTitle>pepe's deals • @WebExtensions.I18n.GetMessage("String20")</PageTitle>
 
 @inject IWebExtensionsApi Extensiones
 @inject IJSRuntime JavaScript
@@ -51,6 +54,11 @@
         flex-direction: column;
         gap: 10px;
     }
+
+        .pepeizq-opciones-seccion a {
+            color: var(--colorEnlace);
+            text-decoration: none;
+        }
 
     .pepeizq-opciones-etiqueta {
         font-size: 14px;
@@ -194,9 +202,9 @@
         </div>
 
         <div class="pepeizq-divisa-grupo" style="gap: 15px;">
-            <div class="pepeizq-divisa-boton @(seccionActiva == "cuenta" ? "activo" : "")" @onclick='() => seccionActiva = "cuenta"'>Cuenta</div>
-            <div class="pepeizq-divisa-boton @(seccionActiva == "notificaciones" ? "activo" : "")" @onclick='() => seccionActiva = "notificaciones"'>Notificaciones</div>
-            <div class="pepeizq-divisa-boton @(seccionActiva == "ajustes" ? "activo" : "")" @onclick='() => seccionActiva = "ajustes"'>Ajustes</div>
+            <div class="pepeizq-divisa-boton @(seccionActiva == "cuenta" ? "activo" : "")" @onclick='() => seccionActiva = "cuenta"'>@WebExtensions.I18n.GetMessage("String48")</div>
+            <div class="pepeizq-divisa-boton @(seccionActiva == "notificaciones" ? "activo" : "")" @onclick='() => seccionActiva = "notificaciones"'>@WebExtensions.I18n.GetMessage("String49")</div>
+            <div class="pepeizq-divisa-boton @(seccionActiva == "ajustes" ? "activo" : "")" @onclick='() => seccionActiva = "ajustes"'>@WebExtensions.I18n.GetMessage("String50")</div>
         </div>
     </div>
 
@@ -440,11 +448,40 @@
                         <div class="pepeizq-opciones-etiqueta">@WebExtensions.I18n.GetMessage("String47")</div>
                     }
                 </div>
+
+                <div class="pepeizq-opciones-seccion" style="font-size: 15px;">
+                    @ConEnlace(@WebExtensions.I18n.GetMessage("String54"))
+                </div>
             }
         }
         else if (seccionActiva == "notificaciones")
         {
-            <div>test</div>
+            <div class="pepeizq-opciones-seccion">
+                @if (opciones.NoticiasNotificaciones == false)
+                {
+                    <div style="font-size: 15px; margin-bottom: 15px;">
+                        @ConEnlace(WebExtensions.I18n.GetMessage("String52"))
+                    </div>
+                }
+
+                <label class="pepeizq-checkbox-fila">
+                    <input type="checkbox" checked="@opciones.NoticiasNotificaciones" @onchange="e => CambiarBooleano(e, v => opciones.NoticiasNotificaciones = v)" />
+                    <span>@WebExtensions.I18n.GetMessage("String51")</span>
+                </label>
+
+                @if (opciones.NoticiasNotificaciones == true)
+                {
+                    <div class="pepeizq-opciones-etiqueta" style="margin-top: 15px;">@WebExtensions.I18n.GetMessage("String53")</div>
+                    <div class="pepeizq-divisa-grupo">
+                        <div class="pepeizq-divisa-boton @(opciones.NoticiasIdioma == "en" ? "activo" : "")" @onclick='() => CambiarNotificacionesNoticias("en")' style="display: flex; align-items: center; justify-content: center;">
+                            <img src="@(urlBase)/imagenes/banderas/english.svg" style="width: 24px; height: 24px;" />
+                        </div>
+                        <div class="pepeizq-divisa-boton @(opciones.NoticiasIdioma == "es" ? "activo" : "")" @onclick='() => CambiarNotificacionesNoticias("es")' style="display: flex; align-items: center; justify-content: center;">
+                            <img src="@(urlBase)/imagenes/banderas/spanish.svg" style="width: 24px; height: 24px;" />
+                        </div>
+                    </div>
+                }
+            </div>
         }
         else
         {
@@ -595,6 +632,11 @@
         opciones.Avatar = null;
         opciones.Correo = null;
         opciones.TokenUsuarioId = null;
+
+        opciones.SincronizarAmazonAuto = false;
+        opciones.SincronizarBlizzardAuto = false;
+        opciones.SincronizarEAAuto = false;
+        opciones.SincronizarEpicAuto = false;
 
         await Guardar();
     }
@@ -1034,4 +1076,20 @@
 
     #endregion
 
+    private static MarkupString ConEnlace(string texto)
+    {
+        return (MarkupString)Regex.Replace(texto ?? string.Empty, @"\bpepe\.deals\b",
+            "<a href=\"https://pepe.deals/\" target=\"_blank\" rel=\"noopener\">$0</a>",
+            RegexOptions.IgnoreCase);
+    }
+
+    #region Notificaciones
+
+    private async Task CambiarNotificacionesNoticias(string idioma)
+    {
+        opciones.NoticiasIdioma = idioma;
+        await Guardar();
+    }
+
+    #endregion
 }
